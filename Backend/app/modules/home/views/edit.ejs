@@ -1,0 +1,391 @@
+<% layout(layout_directory+'/mainLayout') -%>
+
+    <div class="app-content content ">
+        <div class="content-overlay"></div>
+        <div class="header-navbar-shadow"></div>
+        <div class="content-wrapper container-xxl p-0">
+            <div class="content-header row">
+                <div class="content-header-left col-md-9 col-12 mb-2">
+                    <div class="row breadcrumbs-top">
+                        <div class="col-12">
+                            <h2 class="content-header-title float-start mb-0">
+                                <%= page_title %>
+                            </h2>
+                            <div class="breadcrumb-wrapper">
+                                <ol class="breadcrumb">
+                                    <li class="breadcrumb-item"><a
+                                            href="<%= generateUrl('user.dashboard') %>">Dashboard</a>
+                                    </li>
+                                    <li class="breadcrumb-item active">
+                                        <%= page_title %>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="content-body">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <!-- <div class="card-header border-bottom">
+                            <h4 class="card-title"></h4>
+                        </div> -->
+                            <div class="card-body py-2">
+                                <!-- form -->
+                                <form class="validate-form" id="about-us-Edit-frm"
+                                    action="<%= generateUrl('about-us.update') %>" method="POST"
+                                    enctype='multipart/form-data'>
+                                    <h2>Header Section</h2>
+                                    <div class="row">
+                                        <div class="col-12 col-md-6">
+                                            <!-- upload and reset button -->
+                                            <% if (response.header_image_1) {%>
+                                                <a href="/uploads/aboutUs/<%= response.header_image_1 %>" class="me-25">
+                                                    <img src="/uploads/aboutUs/<%= response.header_image_1 %>"
+                                                        id="account-upload-img" class="uploadedAvatar rounded me-50"
+                                                        alt="header image"
+                                                        style="max-width: 100px; max-height: 100px;" />
+                                                </a>
+                                                <%} else {%>
+                                                    <a href="/uploads/noImage.png" class="me-25">
+                                                        <img src="/uploads/noImage.png" id="account-upload-img"
+                                                            class="uploadedAvatar rounded me-50" alt="header image"
+                                                            style="max-width: 100px; max-height: 100px;" />
+                                                    </a>
+                                                    <%}%>
+                                                        <label for="account-upload"
+                                                            class="btn btn-sm btn-primary mb-75 me-75 form-label">Upload
+                                                            Image</label>
+                                                        <input type="file" name="header_image_1" id="account-upload"
+                                                            hidden accept="image*">
+                                                        <button type="button" id="account-reset"
+                                                            class="btn btn-sm btn-outline-secondary mb-75 d-none">Reset</button>
+                                                        <p class="mb-0">Upload image file only.</p>
+                                                        <!--/ upload and reset button -->
+                                        </div>
+                                    </div>
+                                     <div class="row">
+                                        <div class="col-12 col-md-6">
+                                            <!-- upload and reset button -->
+                                            <% if (response.header_image_2) {%>
+                                                <a href="/uploads/aboutUs/<%= response.header_image_2 %>" class="me-25">
+                                                    <img src="/uploads/aboutUs/<%= response.header_image_2 %>"
+                                                        id="account-upload-img6" class="uploadedAvatar6 rounded me-50"
+                                                        alt="header image"
+                                                        style="max-width: 100px; max-height: 100px;" />
+                                                </a>
+                                                <%} else {%>
+                                                    <a href="/uploads/noImage.png" class="me-25">
+                                                        <img src="/uploads/noImage.png" id="account-upload-img6"
+                                                            class="uploadedAvatar6 rounded me-50" alt="header image"
+                                                            style="max-width: 100px; max-height: 100px;" />
+                                                    </a>
+                                                    <%}%>
+                                                        <label for="account-upload6"
+                                                            class="btn btn-sm btn-primary mb-75 me-75 form-label">Upload
+                                                            Image</label>
+                                                        <input type="file" name="header_image_2" id="account-upload6"
+                                                            hidden accept="image*">
+                                                        <button type="button" id="account-reset6"
+                                                            class="btn btn-sm btn-outline-secondary mb-75 d-none">Reset</button>
+                                                        <p class="mb-0">Upload image file only.</p>
+                                                        <!--/ upload and reset button -->
+                                        </div>
+                                    </div> 
+                                    <div class="row">
+                                        <div class="col-8 mb-1">
+                                            <label class="form-label" for="header_description">Description<span
+                                                    class="req" style="color: red;">*</span></label>
+                                            <textarea type="text" class="form-control editor" name="header_description"
+                                                id="header_description" pattern="^[a-zA-Z1-9].*"
+                                                placeholder="Enter Description" value=""
+                                                rows="10"><%=response.header_description%></textarea>
+
+                                        </div>
+                                    </div>
+                                    <h2>First Section</h2>
+                                    <div class="row">
+                                        <div class="col-8 mb-1">
+                                            <label class="form-label" for="section_1_title">Title<span class="req"
+                                                    style="color: red;">*</span></label>
+                                            <input type="text" class="form-control " name="section_1_title"
+                                                id="section_1_title" pattern="^[a-zA-Z1-9].*" placeholder="Enter Title"
+                                                value="<%=response.section_1_title%>" />
+                                        </div>
+                                        <div class="col-8 mb-1">
+                                            <label class="form-label" for="section_1_description">Description<span
+                                                    class="req" style="color: red;">*</span></label>
+                                            <textarea type="text" class="form-control editor"
+                                                name="section_1_description" id="section_1_description"
+                                                placeholder="Enter Description"
+                                                rows="10"><%=response.section_1_description%></textarea>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="row">
+                                        <div class="col-12 col-md-6">
+                                            <!-- upload and reset button -->
+                                            <% if (response.section_1_image) {%>
+                                                <a href="/uploads/aboutUs/<%= response.section_1_image %>"
+                                                    class="me-25">
+                                                    <img src="/uploads/aboutUs/<%= response.section_1_image %>"
+                                                        id="account-upload-img2" class="uploadedAvatar2 rounded me-50"
+                                                        alt="header image"
+                                                        style="max-width: 100px; max-height: 100px;" />
+                                                </a>
+                                                <%} else {%>
+                                                    <a href="/uploads/noImage.png" class="me-25">
+                                                        <img src="/uploads/noImage.png" id="account-upload-img2"
+                                                            class="uploadedAvatar2 rounded me-50" alt="header image"
+                                                            style="max-width: 100px; max-height: 100px;" />
+                                                    </a>
+                                                    <%}%>
+                                                        <label for="account-upload2"
+                                                            class="btn btn-sm btn-primary mb-75 me-75 form-label">Upload
+                                                            Image</label>
+                                                        <input type="file" name="section_1_image" id="account-upload2"
+                                                            hidden accept="image/*" />
+                                                        <button type="button" id="account-reset2"
+                                                            class="btn btn-sm btn-outline-secondary mb-75 d-none">Reset</button>
+                                                        <p class="mb-0">Upload image file only.</p>
+                                                        <!--/ upload and reset button -->
+                                        </div>
+                                    </div>
+
+                                    <h2>Second Section</h2>
+                                    <div class="row">
+                                        <div class="col-8 mb-1">
+                                            <label class="form-label" for="section_2_title">Title<span class="req"
+                                                    style="color: red;">*</span></label>
+                                            <input type="text" class="form-control" name="section_2_title"
+                                                id="section_2_title" pattern="^[a-zA-Z1-9].*" placeholder="Enter Title"
+                                                value="<%=response.section_2_title%>" rows="10" />
+                                        </div>
+                                        <div class="col-8 mb-1">
+                                            <label class="form-label" for="section_2_description">Description<span
+                                                    class="req" style="color: red;">*</span></label>
+                                            <textarea type="text" class="form-control editor"
+                                                name="section_2_description" id="section_2_description"
+                                                pattern="^[a-zA-Z1-9].*" placeholder="Enter Description" value=""
+                                                rows="10"><%=response.section_2_description%></textarea>
+                                        </div>
+                                    </div>
+
+                                    <h2>First Feature</h2>
+                                    <div class="row">
+                                        <div class="col-8 mb-1">
+                                            <label class="form-label" for="section_3_title">Title<span class="req"
+                                                    style="color: red;">*</span></label>
+                                            <input type="text" class="form-control " name="section_3_title"
+                                                id="section_3_title" pattern="^[a-zA-Z1-9].*" placeholder="Enter Title"
+                                                value="<%=response.section_3_title%>" />
+                                        </div>
+                                        <div class="col-8 mb-1">
+                                            <label class="form-label" for="section_3_description">Description<span
+                                                    class="req" style="color: red;">*</span></label>
+                                            <textarea type="text" class="form-control editor"
+                                                name="section_3_description" id="section_3_description"
+                                                pattern="^[a-zA-Z1-9].*" placeholder="Enter Description" value=""
+                                                rows="10"><%=response.section_3_description%></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-12 col-md-6">
+                                            <!-- upload and reset button -->
+                                            <% if (response.section_3_image) {%>
+                                                <a href="/uploads/aboutUs/<%= response.section_3_image %>"
+                                                    class="me-25">
+                                                    <img src="/uploads/aboutUs/<%= response.section_3_image %>"
+                                                        id="account-upload-img3" class="uploadedAvatar3 rounded me-50"
+                                                        alt="header image"
+                                                        style="max-width: 100px; max-height: 100px;" />
+                                                </a>
+                                                <%} else {%>
+                                                    <a href="/uploads/noImage.png" class="me-25">
+                                                        <img src="/uploads/noImage.png" id="account-upload-img3"
+                                                            class="uploadedAvatar3 rounded me-50" alt="header image"
+                                                            style="max-width: 100px; max-height: 100px;" />
+                                                    </a>
+                                                    <%}%>
+                                                        <label for="account-upload3"
+                                                            class="btn btn-sm btn-primary mb-75 me-75 form-label">Upload
+                                                            Image</label>
+                                                        <input type="file" name="section_3_image" id="account-upload3"
+                                                            hidden accept="image/*" />
+                                                        <button type="button" id="account-reset3"
+                                                            class="btn btn-sm btn-outline-secondary mb-75 d-none">Reset</button>
+                                                        <p class="mb-0">Upload image file only.</p>
+                                                        <!--/ upload and reset button -->
+                                        </div>
+                                    </div>
+                                    <h2>Second Feature</h2>
+                                    <div class="row">
+                                        <div class="col-8 mb-1">
+                                            <label class="form-label" for="section_4_title">Title<span class="req"
+                                                    style="color: red;">*</span></label>
+                                            <input type="text" class="form-control" name="section_4_title"
+                                                id="section_4_title" pattern="^[a-zA-Z1-9].*" placeholder="Enter Title"
+                                                value="<%=response.section_4_title%>" rows="10" />
+                                        </div>
+                                        <div class="col-8 mb-1">
+                                            <label class="form-label" for="section_4_description">Description<span
+                                                    class="req" style="color: red;">*</span></label>
+                                            <textarea type="text" class="form-control editor"
+                                                name="section_4_description" id="section_4_description"
+                                                pattern="^[a-zA-Z1-9].*" placeholder="Enter Description" value=""
+                                                rows="10"><%=response.section_4_description%></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-12 col-md-6">
+                                            <!-- upload and reset button -->
+                                            <% if (response.section_4_image) {%>
+                                                <a href="/uploads/aboutUs/<%= response.section_4_image %>"
+                                                    class="me-25">
+                                                    <img src="/uploads/aboutUs/<%= response.section_4_image %>"
+                                                        id="account-upload-img4" class="uploadedAvatar4 rounded me-50"
+                                                        alt="header image"
+                                                        style="max-width: 100px; max-height: 100px;" />
+                                                </a>
+                                                <%} else {%>
+                                                    <a href="/uploads/noImage.png" class="me-25">
+                                                        <img src="/uploads/noImage.png" id="account-upload-img4"
+                                                            class="uploadedAvatar4 rounded me-50" alt="header image"
+                                                            style="max-width: 100px; max-height: 100px;" />
+                                                    </a>
+                                                    <%}%>
+                                                        <label for="account-upload4"
+                                                            class="btn btn-sm btn-primary mb-75 me-75 form-label">Upload
+                                                            Image</label>
+                                                        <input type="file" name="section_4_image" id="account-upload4"
+                                                            hidden accept="image/*" />
+                                                        <button type="button" id="account-reset4"
+                                                            class="btn btn-sm btn-outline-secondary mb-75 d-none">Reset</button>
+                                                        <p class="mb-0">Upload image file only.</p>
+                                                        <!--/ upload and reset button -->
+                                        </div>
+                                    </div>
+                                    <h2>Third Feature</h2>
+                                    <div class="row">
+                                        <div class="col-8 mb-1">
+                                            <label class="form-label" for="section_5_title">Title<span class="req"
+                                                    style="color: red;">*</span></label>
+                                            <input type="text" class="form-control" name="section_5_title"
+                                                id="section_5_title" pattern="^[a-zA-Z1-9].*" placeholder="Enter Title"
+                                                value="<%=response.section_5_title%>" rows="10" />
+                                        </div>
+                                        <div class="col-8 mb-1">
+                                            <label class="form-label" for="section_5_description">Description<span
+                                                    class="req" style="color: red;">*</span></label>
+                                            <textarea type="text" class="form-control editor"
+                                                name="section_5_description" id="section_5_description"
+                                                pattern="^[a-zA-Z1-9].*" placeholder="Enter Description" value=""
+                                                rows="10"><%=response.section_5_description%></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-12 col-md-6">
+                                            <!-- upload and reset button -->
+                                            <% if (response.section_5_image) {%>
+                                                <a href="/uploads/aboutUs/<%= response.section_5_image %>"
+                                                    class="me-25">
+                                                    <img src="/uploads/aboutUs/<%= response.section_5_image %>"
+                                                        id="account-upload-img5" class="uploadedAvatar5 rounded me-50"
+                                                        alt="header image"
+                                                        style="max-width: 100px; max-height: 100px;" />
+                                                </a>
+                                                <%} else {%>
+                                                    <a href="/uploads/noImage.png" class="me-25">
+                                                        <img src="/uploads/noImage.png" id="account-upload-img5"
+                                                            class="uploadedAvatar5 rounded me-50" alt="header image"
+                                                            style="max-width: 100px; max-height: 100px;" />
+                                                    </a>
+                                                    <%}%>
+                                                        <label for="account-upload5"
+                                                            class="btn btn-sm btn-primary mb-75 me-75 form-label">Upload
+                                                            Image</label>
+                                                        <input type="file" name="section_5_image" id="account-upload5"
+                                                            hidden accept="image/*" />
+                                                        <button type="button" id="account-reset5"
+                                                            class="btn btn-sm btn-outline-secondary mb-75 d-none">Reset</button>
+                                                        <p class="mb-0">Upload image file only.</p>
+                                                        <!--/ upload and reset button -->
+                                        </div>
+                                    </div>
+                                    <h2>Fourth Feature</h2>
+                                    <div class="row">
+                                        <div class="col-8 mb-1">
+                                            <label class="form-label" for="section_6_title">Title<span class="req"
+                                                    style="color: red;">*</span></label>
+                                            <input type="text" class="form-control" name="section_6_title"
+                                                id="section_6_title" pattern="^[a-zA-Z1-9].*" placeholder="Enter Title"
+                                                value="<%=response.section_6_title%>" rows="10" />
+                                        </div>
+                                        <div class="col-8 mb-1">
+                                            <label class="form-label" for="section_6_description">Description<span
+                                                    class="req" style="color: red;">*</span></label>
+                                            <textarea type="text" class="form-control editor"
+                                                name="section_6_description" id="section_6_description"
+                                                pattern="^[a-zA-Z1-9].*" placeholder="Enter Description" value=""
+                                                rows="10"><%=response.section_6_description%></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-12 col-md-6">
+                                            <!-- upload and reset button -->
+                                            <% if (response.section_6_image) {%>
+                                                <a href="/uploads/aboutUs/<%= response.section_6_image %>"
+                                                    class="me-25">
+                                                    <img src="/uploads/aboutUs/<%= response.section_6_image %>"
+                                                        id="account-upload-img6" class="uploadedAvatar6 rounded me-50"
+                                                        alt="header image"
+                                                        style="max-width: 100px; max-height: 100px;" />
+                                                </a>
+                                                <%} else {%>
+                                                    <a href="/uploads/noImage.png" class="me-25">
+                                                        <img src="/uploads/noImage.png" id="account-upload-img6"
+                                                            class="uploadedAvatar6 rounded me-50" alt="header image"
+                                                            style="max-width: 100px; max-height: 100px;" />
+                                                    </a>
+                                                    <%}%>
+                                                        <label for="account-upload6"
+                                                            class="btn btn-sm btn-primary mb-75 me-75 form-label">Upload
+                                                            Image</label>
+                                                        <input type="file" name="section_6_image" id="account-upload6"
+                                                            hidden accept="image/*" />
+                                                        <button type="button" id="account-reset6"
+                                                            class="btn btn-sm btn-outline-secondary mb-75 d-none">Reset</button>
+                                                        <p class="mb-0">Upload image file only.</p>
+                                                        <!--/ upload and reset button -->
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <input type="hidden" id="id" name="id" value="<%=response._id%>">
+                                        <button type="submit" class="btn btn-primary mt-1 me-1">Update</button>
+                                        <a type="reset" class="btn btn-outline-secondary mt-1"
+                                            href="<%= generateUrl('about-us.edit') %>">Cancel</a>
+                                    </div>
+                            </div>
+                            </form>
+                            <!--/ form -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    </div>
+    <script>
+        // Initialize editor for all textarea elements with the class 'editor'
+        document.querySelectorAll('.editor').forEach((textarea) => {
+            ClassicEditor
+                .create(textarea)
+                .catch(error => {
+                    console.error(error);
+                });
+        });
+    </script>

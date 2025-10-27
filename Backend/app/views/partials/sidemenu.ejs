@@ -1,0 +1,430 @@
+<div class="main-menu menu-fixed menu-light menu-accordion menu-shadow" data-scroll-to-active="true">
+  <div class="navbar-header">
+    <ul class="nav navbar-nav flex-row">
+      <li class="nav-item me-auto">
+        <a class="navbar-brand" href="<%= generateUrl('user.dashboard') %>" style="margin: 2.35rem;">
+          <!-- <span class="brand-logo"> -->
+          <img src="/images/logo.png" alt="logo" style="height: 50px !important;">
+          <!-- <img src="/images/dotly-logo.png" alt="logo"> -->
+          <!-- </span> -->
+          <!-- <h2 class="brand-text">
+                        <%= project_name %>
+                    </h2> -->
+        </a>
+      </li>
+      <li class="nav-item nav-toggle d-none">
+        <a class="nav-link modern-nav-toggle pe-0" data-bs-toggle="collapse">
+          <i class="d-block d-xl-none text-primary toggle-icon font-medium-4" data-feather="x"></i>
+          <i class="d-none d-xl-block collapse-toggle-icon font-medium-4  text-primary" data-feather="disc" data-ticon="disc"></i>
+        </a>
+      </li>
+    </ul>
+  </div>
+  <!-- <div class="shadow-bottom"></div> -->
+  <br><br>
+  <div class="main-menu-content">
+
+    <ul class="navigation navigation-main" id="main-menu-navigation" data-menu="menu-navigation">
+
+      <li class="<%=(page_name == 'user-dashboard') ? 'active' : ''%> nav-item">
+        <a class="d-flex align-items-center" href="<%= generateUrl('user.dashboard') %>">
+          <i data-feather="home"></i>
+          <span class="menu-title text-truncate" data-i18n="Dashboard">Dashboard</span>
+        </a>
+      </li>
+      <!-- Hide the developers section after admin colour scheme configuration before sending any update to the client -->
+      <!-- <li class=" navigation-header"><span data-i18n="Developers Section">Developers Section</span><i data-feather="more-horizontal"></i></li>
+            <li class="<%=(page_name == 'adminThemeColor-management') ? 'active' : ''%> nav-item">
+                <a class="d-flex align-items-center" href="<%= generateUrl('adminThemeColor.edit') %>">
+                    <i data-feather='aperture'></i>
+                    <span class="menu-title text-truncate" data-i18n="Theme Colors">Theme Colors</span>
+                </a>
+            </li>
+            <li class="<%=(page_name == 'userInterface-feather') ? 'active' : ''%> nav-item">
+                <a class="d-flex align-items-center" href="<%= generateUrl('userInterface.feather') %>">
+                    <i data-feather='eye'></i>
+                    <span class="menu-title text-truncate" data-i18n="Feather Icons">Feather Icons</span>
+                </a>
+            </li> -->
+      <!-- Hide the developers section after admin colour scheme configuration before sending any update to the client -->
+
+      <li class=" navigation-header"><span data-i18n="Apps &amp; Pages">Pages</span><i data-feather="more-horizontal"></i></li>
+      <% if (user.role.role=='admin' || (user.role.role_permission && user.role.role_permission.includes('user_management')) || (user.role.role_permission && user.role.role_permission.includes('admin_user_management'))) { %>
+      <li class="<%=(page_name == 'user-management'||page_name == 'admin-user-management') ? 'active' : ''%> nav-item">
+        <a class="d-flex align-items-center" href="<%= generateUrl('admin.user.listing') %>">
+          <i data-feather="user"></i>
+          <span class="menu-title text-truncate" data-i18n="User">User Management</span>
+        </a>
+        <% if (user.role.role=='admin' || (user.role.role_permission && user.role.role_permission.includes('user_management'))) { %>
+        <ul class="menu-content">
+          <li class="<%=(page_name == 'user-management') ? 'active' : ''%>">
+            <a class="d-flex align-items-center" href="<%= generateUrl('admin.user.listing') %>">
+              <i data-feather="circle"></i>
+              <span class="menu-item text-truncate" data-i18n="Users List">Users</span>
+            </a>
+          </li>
+        </ul>
+        <% } %>
+
+        <% if (user.role.role=='admin' || (user.role.role_permission && user.role.role_permission.includes('admin_user_management'))) { %>
+        <ul class="menu-content">
+          <li class="<%=(page_name == 'admin-user-management') ? 'active' : ''%>">
+            <a class="d-flex align-items-center" href="<%= generateUrl('admin.admin_user.listing') %>">
+              <i data-feather="circle"></i>
+              <span class="menu-item text-truncate" data-i18n="Admin Users List">Admin Users</span>
+            </a>
+          </li>
+        </ul>
+        <% } %>
+      </li>
+      <% } %>
+
+      <% if (user.role.role=='admin' || (user.role.role_permission &&
+      user.role.role_permission.includes('role_permission_management'))) { %>
+      <li class="<%=(page_name == 'role-permission-management') ? 'active' : ''%> nav-item">
+        <a class="d-flex align-items-center" href="<%= generateUrl('role-permission.list') %>">
+          <i data-feather='key'></i>
+          <span class="menu-title text-truncate" data-i18n="Role Permission">Role Permission</span>
+        </a>
+      </li>
+      <% } %>
+
+      <% if (user.role.role=='admin' || (user.role.role_permission && user.role.role_permission.includes('business_partners_management')) || (user.role.role_permission && user.role.role_permission.includes('business_requests_management'))) { %>
+      <li class="<%=(page_name == 'business-partners-management' || page_name == 'business-partners-requests') ? 'active' : ''%> nav-item">
+        <a class="d-flex align-items-center" href="#">
+          <i data-feather="briefcase"></i>
+          <span class="menu-title text-truncate" data-i18n="B2B">B2B</span>
+        </a>
+        <% if (user.role.role=='admin' || (user.role.role_permission && user.role.role_permission.includes('business_partners_management'))) { %>
+          <ul class="menu-content">
+            <li class="<%=(page_name == 'business-partners-management') ? 'active' : ''%>">
+              <a class="d-flex align-items-center" href="<%= generateUrl('business-partners.list') %>">
+                <i data-feather="circle"></i>
+                <span class="menu-item text-truncate" data-i18n="Business Partners">B2B Partners</span>
+              </a>
+            </li>
+          </ul>
+        <% } %>
+
+          <% if (user.role.role=='admin' || (user.role.role_permission && user.role.role_permission.includes('business_requests_management'))) { %>
+            <ul class="menu-content">
+            <li class="<%=(page_name == 'business-partners-requests') ? 'active' : ''%>">
+              <a class="d-flex align-items-center" href="<%= generateUrl('business-partners.unapproved.list') %>">
+                <i data-feather="circle"></i>
+                <span class="menu-item text-truncate" data-i18n="Business Partners Requests">B2B Requests</span>
+              </a>
+            </li>
+          </ul>
+        <% } %>
+      </li>
+      <% } %>
+
+      <% if (user.role.role=='admin' || (user.role.role_permission && user.role.role_permission.includes('category_management')) || (user.role.role_permission && user.role.role_permission.includes('sub_category_management')) || (user.role.role_permission && user.role.role_permission.includes('color_management')) || (user.role.role_permission && user.role.role_permission.includes('brand_management')) || (user.role.role_permission && user.role.role_permission.includes('theme_management')) || (user.role.role_permission && user.role.role_permission.includes('show_only_management')) || (user.role.role_permission && user.role.role_permission.includes('envelope_management')) || (user.role.role_permission && user.role.role_permission.includes('seal_management')) || (user.role.role_permission && user.role.role_permission.includes('liner_management')) || (user.role.role_permission && user.role.role_permission.includes('stamp_management')) || (user.role.role_permission && user.role.role_permission.includes('sticker_management')) || (user.role.role_permission && user.role.role_permission.includes('texture_management')) || (user.role.role_permission && user.role.role_permission.includes('background_management'))) { %>
+      <li class="<%=(page_name == 'category-management' || page_name == 'sub-category-management'|| page_name == 'color-management' || page_name == 'show-only-management'|| page_name == 'brand-management'|| page_name == 'theme-management' || page_name == 'envelope-management' || page_name == 'seal-management' || page_name == 'liner-management' || page_name == 'stamp-management' || page_name == 'sticker-management' || page_name == 'texture-management' || page_name == 'background-management') ? 'active' : ''%> nav-item">
+        <a class="d-flex align-items-center" href="<%= generateUrl('category.list') %>">
+          <i data-feather='truck'></i>
+          <span class="menu-title text-truncate" data-i18n="User">Masters</span>
+        </a>
+        <% if (user.role.role=='admin' || (user.role.role_permission && user.role.role_permission.includes('category_management'))) { %>
+          <ul class="menu-content">
+            <li class="<%=(page_name == 'category-management') ? 'active' : ''%> nav-item">
+              <a class="d-flex align-items-center" href="<%= generateUrl('category.list') %>">
+                <i data-feather='circle'></i>
+                <span class="menu-title text-truncate" data-i18n="Category">Category</span>
+              </a>
+            </li>
+          </ul>
+        <% } %>
+
+        <% if (user.role.role=='admin' || (user.role.role_permission && user.role.role_permission.includes('sub_category_management'))) { %>
+          <ul class="menu-content">
+            <li class="<%=(page_name == 'sub-category-management') ? 'active' : ''%> nav-item">
+              <a class="d-flex align-items-center" href="<%= generateUrl('sub_category.list') %>">
+                <i data-feather='circle'></i>
+                <span class="menu-title text-truncate" data-i18n="Sub Category">Sub Category</span>
+              </a>
+            </li>
+          </ul>
+        <% } %>
+        
+        <% if (user.role.role=='admin' || (user.role.role_permission && user.role.role_permission.includes('color_management'))) { %>
+          <ul class="menu-content">
+            <li class="<%=(page_name == 'color-management') ? 'active' : ''%> nav-item">
+              <a class="d-flex align-items-center" href="<%= generateUrl('color.list') %>">
+                <i data-feather='circle'></i>
+                <span class="menu-title text-truncate" data-i18n="Color">Color</span>
+              </a>
+            </li>
+          </ul>
+        <% } %>
+
+        <% if (user.role.role=='admin' || (user.role.role_permission && user.role.role_permission.includes('brand_management'))) { %>
+          <ul class="menu-content">
+            <li class="<%=(page_name == 'brand-management') ? 'active' : ''%> nav-item">
+              <a class="d-flex align-items-center" href="<%= generateUrl('brand.list') %>">
+                <i data-feather='circle'></i>
+                <span class="menu-title text-truncate" data-i18n="Brand">Brand</span>
+              </a>
+            </li>
+          </ul>
+        <% } %>
+
+        <% if (user.role.role=='admin' || (user.role.role_permission && user.role.role_permission.includes('theme_management'))) { %>
+          <ul class="menu-content">
+            <li class="<%=(page_name == 'theme-management') ? 'active' : ''%> nav-item">
+              <a class="d-flex align-items-center" href="<%= generateUrl('theme.list') %>">
+                <i data-feather='circle'></i>
+                <span class="menu-title text-truncate" data-i18n="Theme">Theme</span>
+              </a>
+            </li>
+          </ul>
+        <% } %>
+
+        <% if (user.role.role=='admin' || (user.role.role_permission && user.role.role_permission.includes('show_only_management'))) { %>
+          <ul class="menu-content">
+            <li class="<%=(page_name == 'show-only-management') ? 'active' : ''%> nav-item">
+              <a class="d-flex align-items-center" href="<%= generateUrl('show-only.list') %>">
+                <i data-feather='circle'></i>
+                <span class="menu-title text-truncate" data-i18n="Show Only">Show Only</span>
+              </a>
+            </li>
+          </ul>
+        <% } %>
+
+        <% if (user.role.role == 'admin' || (user.role.role_permission && user.role.role_permission.includes('envelope_management'))) { %>
+          <ul class="menu-content">
+            <li class="<%=(page_name == 'envelope-management') ? 'active' : ''%> nav-item">
+              <a class="d-flex align-items-center" href="<%= generateUrl('envelope.list') %>">
+                <i data-feather='circle'></i>
+                <span class="menu-title text-truncate" data-i18n="Envelope">Envelope</span>
+              </a>
+            </li>
+          </ul>
+        <% } %>
+
+        <% if (user.role.role == 'admin' || (user.role.role_permission && user.role.role_permission.includes('seal_management'))) { %>
+          <ul class="menu-content">
+            <li class="<%=(page_name == 'seal-management') ? 'active' : ''%> nav-item">
+              <a class="d-flex align-items-center" href="<%= generateUrl('seal.list') %>">
+                <i data-feather='circle'></i>
+                <span class="menu-title text-truncate" data-i18n="Seal">Seal</span>
+              </a>
+            </li>
+          </ul>
+        <% } %>
+
+        <% if (user.role.role == 'admin' || (user.role.role_permission && user.role.role_permission.includes('liner_management'))) { %>
+          <ul class="menu-content">
+            <li class="<%=(page_name == 'liner-management') ? 'active' : ''%> nav-item">
+              <a class="d-flex align-items-center" href="<%= generateUrl('liner.list') %>">
+                <i data-feather='circle'></i>
+                <span class="menu-title text-truncate" data-i18n="Liner">Liner</span>
+              </a>
+            </li>
+          </ul>
+        <% } %>
+
+        <% if (user.role.role == 'admin' || (user.role.role_permission && user.role.role_permission.includes('stamp_management'))) { %>
+        <ul class="menu-content">
+          <li class="<%=(page_name == 'stamp-management') ? 'active' : ''%> nav-item">
+            <a class="d-flex align-items-center" href="<%= generateUrl('stamp.list') %>">
+              <i data-feather='circle'></i>
+              <span class="menu-title text-truncate" data-i18n="Stamp">Stamp</span>
+            </a>
+          </li>
+        </ul>
+        <% } %>
+
+        <% if (user.role.role == 'admin' || (user.role.role_permission && user.role.role_permission.includes('sticker_management'))) { %>
+        <ul class="menu-content">
+          <li class="<%=(page_name == 'sticker-management') ? 'active' : ''%> nav-item">
+            <a class="d-flex align-items-center" href="<%= generateUrl('sticker.list') %>">
+              <i data-feather='circle'></i>
+              <span class="menu-title text-truncate" data-i18n="Sticker">Sticker</span>
+            </a>
+          </li>
+        </ul>
+        <% } %>
+
+        <% if (user.role.role == 'admin' || (user.role.role_permission && user.role.role_permission.includes('texture_management'))) { %>
+        <ul class="menu-content">
+          <li class="<%=(page_name == 'texture-management') ? 'active' : ''%> nav-item">
+            <a class="d-flex align-items-center" href="<%= generateUrl('texture.list') %>">
+              <i data-feather='circle'></i>
+              <span class="menu-title text-truncate" data-i18n="Texture">Texture</span>
+            </a>
+          </li>
+        </ul>
+        <% } %>
+
+        <% if (user.role.role == 'admin' || (user.role.role_permission && user.role.role_permission.includes('background_management'))) { %>
+        <ul class="menu-content">
+          <li class="<%=(page_name == 'background-management') ? 'active' : ''%> nav-item">
+            <a class="d-flex align-items-center" href="<%= generateUrl('background.list') %>">
+              <i data-feather='circle'></i>
+              <span class="menu-title text-truncate" data-i18n="Background">Background</span>
+            </a>
+          </li>
+        </ul>
+        <% } %>
+
+
+        <ul class="menu-content">
+          <li class="<%=(page_name == 'license-management') ? 'active' : ''%> nav-item">
+            <a class="d-flex align-items-center" href="<%= generateUrl('license.list') %>">
+              <i data-feather='circle'></i>
+              <span class="menu-title text-truncate" data-i18n="License">License</span>
+            </a>
+          </li>
+        </ul>
+        <% } %>
+      </li>
+
+
+      <% if (user.role.role=='admin' || (user.role.role_permission && user.role.role_permission.includes('card_template_management'))) { %>
+      <li class="<%=(page_name == 'card-template-management' || page_name == 'card-template-plan-management') ? 'active' : ''%> nav-item">
+        <a class="d-flex align-items-center" href="javascript:void(0)">
+          <i data-feather='clipboard'></i>
+          <span class="menu-title text-truncate" data-i18n="User">Template Management</span>
+        </a>
+        <ul class="menu-content">
+          <% if (user.role.role=='admin' || (user.role.role_permission &&
+          user.role.role_permission.includes('card_template_management'))) { %>
+            <li class="<%=(page_name == 'card-template-management') ? 'active' : ''%> nav-item">
+              <a class="d-flex align-items-center" href="<%= generateUrl('card-template.list') %>">
+                <i data-feather='circle'></i>
+                <span class="menu-title text-truncate" data-i18n="Template">Template</span>
+              </a>
+            </li>
+          <% } %>
+    
+          <!-- <% if (user.role.role=='admin' || (user.role.role_permission &&
+          user.role.role_permission.includes('card_template_plan_management'))) { %>
+            <li class="<%=(page_name == 'card-template-plan-management') ? 'active' : ''%> nav-item">
+              <a class="d-flex align-items-center" href="<%= generateUrl('card-template-plan.list') %>">
+                <i data-feather='credit-card'></i>
+                <span class="menu-title text-truncate" data-i18n="Plan">Plan</span>
+              </a>
+            </li>
+          <% } %> -->
+        </ul>
+      </li>
+    <% } %>
+
+    
+    <!-- <% if (user.role.role == 'admin' || (user.role.role_permission && user.role.role_permission.includes('gift_card_management'))) { %>
+      <li class="<%=(page_name == 'gift-card-management') ? 'active' : ''%> nav-item">
+        <a class="d-flex align-items-center" href="<%= generateUrl('gift-card.list') %>">
+          <i data-feather='chrome'></i>
+          <span class="menu-title text-truncate" data-i18n="Seal">Gift Card</span>
+        </a>
+      </li>
+    <% } %> -->
+    
+      </li>
+      <% if (user.role.role=='admin' || (user.role.role_permission && user.role.role_permission.includes('cms_management')) || (user.role.role_permission && user.role.role_permission.includes('about_us_management')) || (user.role.role_permission && user.role.role_permission.includes('faq_management')) || (user.role.role_permission && user.role.role_permission.includes('faq_cms_management'))) { %>
+      <li class="<%=(page_name == 'cms-management'||page_name == 'FAQ-cms-managements'||page_name == 'about-us-management'||page_name == 'FAQ-management') ? 'active' : ''%> nav-item">
+        <a class="d-flex align-items-center" href="<%= generateUrl('admin.cms.list') %>">
+          <i data-feather='sidebar'></i>
+          <span class="menu-title text-truncate" data-i18n="User">CMS
+            Management</span>
+        </a>
+        <% if (user.role.role=='admin' || (user.role.role_permission && user.role.role_permission.includes('cms_management'))) { %>
+        <ul class="menu-content">
+          <li class="<%=(page_name == 'cms-management') ? 'active' : ''%>">
+            <a class="d-flex align-items-center" href="<%= generateUrl('admin.cms.list') %>">
+              <i data-feather="circle"></i>
+              <span class="menu-item text-truncate" data-i18n="General CMS">General</span>
+            </a>
+          </li>
+        </ul>
+        <% } %>
+
+        <% if (user.role.role=='admin' || (user.role.role_permission && user.role.role_permission.includes('about_us_management'))) { %>
+        <ul class="menu-content">
+          <li class="<%=(page_name == 'about-us-management') ? 'active' : ''%> nav-item">
+            <a class="d-flex align-items-center" href="<%= generateUrl('about-us.edit') %>">
+              <i data-feather='help-circle'></i>
+              <span class="menu-title text-truncate" data-i18n="AboutUs">About Us</span>
+            </a>
+          </li>
+        </ul>
+        <% } %>
+        <% if (user.role.role=='admin' ||(user.role.role_permission && user.role.role_permission.includes('faq_cms_management'))){ %>
+        <ul class="menu-content">
+          <li class="<%=(page_name == 'FAQ-management') ? 'active' : ''%> nav-item">
+            <a class="d-flex align-items-center" href="<%= generateUrl('faq.edit') %>">
+              <i data-feather='circle'></i>
+              <span class="menu-title text-truncate" data-i18n="FAQ Cms">FAQ Cms</span>
+            </a>
+          </li>
+        </ul>
+        <% } %>
+        <% if (user.role.role=='admin' ||(user.role.role_permission && user.role.role_permission.includes('home_seo_management'))){ %>
+        <ul class="menu-content">
+          <li class="<%=(page_name == 'home-seo-management') ? 'active' : ''%> nav-item">
+            <a class="d-flex align-items-center" href="<%= generateUrl('home-seo.edit') %>">
+              <i data-feather='circle'></i>
+              <span class="menu-title text-truncate" data-i18n="Home SEO">Home SEO</span>
+            </a>
+          </li>
+        </ul>
+        <% } %>
+        <% if (user.role.role=='admin' ||(user.role.role_permission && user.role.role_permission.includes('contact_cms_management'))){ %>
+        <ul class="menu-content">
+          <li class="<%=(page_name == 'contact-cms-management') ? 'active' : ''%> nav-item">
+            <a class="d-flex align-items-center" href="<%= generateUrl('contact-us-cms.edit') %>">
+              <i data-feather='circle'></i>
+              <span class="menu-title text-truncate" data-i18n="Contact Cms">Contact Cms</span>
+            </a>
+          </li>
+        </ul>
+        <% } %>
+        <% if (user.role.role=='admin' ||(user.role.role_permission && user.role.role_permission.includes('faq_management'))){ %>
+        <ul class="menu-content">
+          <li class="<%=(page_name == 'FAQ-cms-managements') ? 'active' : ''%> nav-item">
+            <a class="d-flex align-items-center" href="<%= generateUrl('faq-cms.list') %>">
+              <i data-feather='circle'></i>
+              <span class="menu-title text-truncate" data-i18n="FAQ">FAQ
+              </span>
+            </a>
+          </li>
+        </ul>
+        <% } %>
+      </li>
+      <% } %>
+
+      <!-- <% if (user.role.role=='admin' || (user.role.role_permission &&
+      user.role.role_permission.includes('payment_management'))){ %>
+      <li class="<%=(page_name == 'payment-management') ? 'active' : ''%> nav-item">
+        <a class="d-flex align-items-center" href="<%= generateUrl('payment.list') %>">
+          <i data-feather='dollar-sign'></i>
+          <span class="menu-title text-truncate" data-i18n="payment">Payment</span>
+        </a>
+      </li>
+      <% } %> -->
+         
+      <% if (user.role.role=='admin' || (user.role.role_permission
+      &&user.role.role_permission.includes('contact_us_management'))) { %>
+      <li class="<%=(page_name == 'contact-management') ? 'active' : ''%> nav-item">
+        <a class="d-flex align-items-center" href="<%= generateUrl('contact-us.list') %>">
+          <i data-feather='mail'></i>
+          <span class="menu-title text-truncate" data-i18n="ContactUs">Contact
+            Us</span>
+        </a>
+      </li>
+      <% } %>
+
+      <% if (user.role.role=='admin' ||(user.role.role_permission
+      &&user.role.role_permission.includes('settings_management'))){%>
+      <li class="<%=(page_name == 'settings-management') ? 'active' : ''%> nav-item">
+        <a class="d-flex align-items-center" href="<%= generateUrl('settings.edit') %>">
+          <i data-feather='settings'></i>
+          <span class="menu-title text-truncate" data-i18n="Settings">Settings</span>
+        </a>
+      </li>
+      <% } %>
+
+    </ul>
+  </div>
+</div>

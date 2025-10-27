@@ -1,0 +1,36 @@
+<div style="max-width:600px; margin:20px auto; background:#ffffff; border-radius:12px; overflow:hidden;
+            font-family:Arial,Helvetica,sans-serif; box-shadow:0 4px 10px rgba(0,0,0,0.1); line-height:1.6;">
+
+  <!-- Header -->
+  <div style="background:#008080; color:#ffffff; padding:20px; text-align:center; font-size:18px; font-weight:bold;">
+    Greeting Card from <%= host_name %>
+  </div>
+
+  <!-- Body -->
+  <div style="padding:25px; color:#333; font-size:15px; text-align:left;">
+    <p>Hi <strong><%= name %></strong>,</p>
+
+    <p style="margin-bottom:20px; font-size:16px;">
+      <%= host_name %> sent you a Greeting Card. We hope it brings a smile to your day!
+    </p>
+
+    <!-- Button -->
+    <div style="margin:25px 0; text-align:left;">
+      <a href="<%= url %>"
+         style="font-size:16px; font-weight:bold; color:#fff; background-color:#008080;
+                padding:12px 24px; border-radius:8px; text-decoration:none; display:inline-block;">
+        View Greeting Card
+      </a>
+    </div>
+
+    <!-- Closing -->
+    <p style="margin-top:20px; font-size:15px;">
+      Thank You,<br>
+      <strong><%= project_name %></strong>
+    </p>
+  </div>
+
+  <!-- Footer -->
+  <%- include('../../partials/email-footer') %>
+
+</div>

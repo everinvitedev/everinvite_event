@@ -1,0 +1,447 @@
+import {
+  useGetLatLongOfAddress,
+  useGoogleLocDetails
+} from "@/hooks/react-query/react-hooks/googleApis.hooks";
+import { useDebounce } from "@/hooks/utils/useDebounce";
+import validationText from "@/json/messages/validationText";
+import { handleKeyPress, handlePhonePaste } from "@/lib/functions/_helpers.lib";
+import { emailRegex } from "@/lib/regex";
+import { BtoBModalWrap } from "@/styles/layout/ModalWrapper";
+import InputFieldCommon from "@/ui/CommonInput/CommonInput";
+import CustomButtonPrimary from "@/ui/CustomButtons/CustomButtonPrimary";
+import Datepickersection from "@/ui/Datepicker/Datepickersection";
+import CustomSelect from "@/ui/Filter/CustomSelect";
+import CalendarIconNew from "@/ui/Icons/CalendarIconNew";
+import EditPenIcon from "@/ui/Icons/EditPenIcon";
+import EmailIcon from "@/ui/Icons/EmailIcon";
+import Location from "@/ui/Icons/Location";
+import ManIcon from "@/ui/Icons/ManIcon";
+import PhoneIcon from "@/ui/Icons/PhoneIcon";
+import TrashIcon from "@/ui/Icons/TrashIcon";
+import MuiModalWrapper from "@/ui/Modal/MuiModalWrapper";
+import { yupResolver } from "@hookform/resolvers/yup";
+import {
+  Box,
+  Button,
+  Grid,
+  List,
+  ListItem,
+  ListItemButton,
+  ListItemIcon,
+  ListItemText,
+  MenuItem,
+  Skeleton,
+  Stack,
+  styled,
+  Typography
+} from "@mui/material";
+import axios from "axios";
+import dayjs from "dayjs";
+import { memo, useEffect, useMemo, useState } from "react";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
+import * as yup from "yup";
+
+interface Inputs {
+  fullName: string;
+  email: string;
+}
+
+
+
+const timeList = [
+  { label: "12:00 am", value: 0 },
+  { label: "1:00 am", value: 1 },
+  { label: "2:00 am", value: 2 },
+  { label: "3:00 am", value: 3 },
+  { label: "4:00 am", value: 4 },
+  { label: "5:00 am", value: 5 },
+  { label: "6:00 am", value: 6 },
+  { label: "7:00 am", value: 7 },
+  { label: "8:00 am", value: 8 },
+  { label: "9:00 am", value: 9 },
+  { label: "10:00 am", value: 10 },
+  { label: "11:00 am", value: 11 },
+  { label: "12:00 pm", value: 12 },
+  { label: "1:00 pm", value: 13 },
+  { label: "2:00 pm", value: 14 },
+  { label: "3:00 pm", value: 15 },
+  { label: "4:00 pm", value: 16 },
+  { label: "5:00 pm", value: 17 },
+  { label: "6:00 pm", value: 18 },
+  { label: "7:00 pm", value: 19 },
+  { label: "8:00 pm", value: 20 },
+  { label: "9:00 pm", value: 21 },
+  { label: "10:00 pm", value: 22 },
+  { label: "11:00 pm", value: 23 }
+];
+
+const timeType: any = [
+  { value: "EST" },
+  { value: "CST" },
+  { value: "MST" },
+  { value: "PST" },
+  // { value: "UTC" }, // Coordinated Universal Time
+  // { value: "GMT" }, // Greenwich Mean Time
+  // { value: "PT" }, // Pacific Time (USA)
+  // { value: "MT" }, // Mountain Time (USA)
+  // { value: "CT" }, // Central Time (USA)
+  // { value: "ET" }, // Eastern Time (USA)
+  // { value: "BST" }, // British Summer Time
+  // { value: "CET" }, // Central European Time
+  // { value: "EET" }, // Eastern European Time
+  // { value: "IST" }, // Indian Standard Time
+  // { value: "AEST" }, // Australian Eastern Standard Time
+  // { value: "ACST" }, // Australian Central Standard Time
+  // { value: "AWST" }, // Australian Western Standard Time
+  // { value: "HKT" }, // Hong Kong Time
+  // { value: "JST" }, // Japan Standard Time
+  // { value: "KST" }, // Korea Standard Time
+  // { value: "NZST" }, // New Zealand Standard Time
+  // { value: "PST" }, // Philippine Standard Time
+  // { value: "WET" }, // Western European Time
+  // { value: "CST" }, // China Standard Time
+  // { value: "AST" }, // Atlantic Standard Time
+  // { value: "AKST" }, // Alaska Standard Time
+  // { value: "HST" }, // Hawaii Standard Time
+  // { value: "MSK" }, // Moscow Standard Time
+  // { value: "SAST" }, // South Africa Standard Time
+  // { value: "WAT" }, // West Africa Time
+  // { value: "CAT" }, // Central Africa Time
+  // { value: "EAT" }, // East Africa Time
+  // { value: "PDT" }, // Pacific Daylight Time (USA)
+  // { value: "MDT" }, // Mountain Daylight Time (USA)
+  // { value: "CDT" }, // Central Daylight Time (USA)
+  // { value: "EDT" }, // Eastern Daylight Time (USA)
+  // { value: "AEDT" }, // Australian Eastern Daylight Time
+  // { value: "NZDT" } // New Zealand Daylight Time
+];
+
+const EventDetailsWrapper = styled(Box)`
+  .eventlistedInput {
+    position: relative;
+    .dropdown {
+      position: absolute;
+      left: 2px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px 4px #99999999;
+      background-color: white;
+      z-index: 10;
+      max-height: 250px;
+      overflow-y: scroll;
+    }
+  }
+  .disabledButton {
+    .Mui-disabled {
+      -webkit-text-fill-color: #292d32;
+    }
+  }
+`;
+
+const EventDetailsRightSection = ({
+  getUserGivenLocationDetails,
+  getUserGivenData,
+  userGivenFormData = {},
+  errMsg = {}
+}: any) => {
+  const [isAddCoHostModalOpen, setIsAddCoHostModalOpen] = useState(false);
+  const [userGivenAddress, setUserGivenAddress] = useState("");
+  const [userSelectedAddress, setUserSelectedAddress] = useState("");
+  const debounceValue = useDebounce(userGivenAddress, 500);
+
+  const { data: addressList, isLoading } = useGoogleLocDetails(debounceValue);
+  const {
+    data: latLongDetails,
+    isSuccess,
+    isError
+  } = useGetLatLongOfAddress(userSelectedAddress);
+  const {
+    register,
+    handleSubmit,
+    reset,
+    setValue,
+    control,
+    formState: { errors }
+  } = useForm<Inputs>({
+    // resolver: yupResolver(addCohostSchema)
+  });
+
+  const coHostModalHandler = () =>
+    setIsAddCoHostModalOpen(!isAddCoHostModalOpen);
+
+  const getUserGivenAddress = (_address: any) => {
+    setUserGivenAddress(_address);
+    setUserSelectedAddress("");
+  };
+
+  const renderEventTimeRelatedErrMsg = useMemo(() => {
+    const { event_time, event_timezone } = errMsg || {};
+    if (!`${event_time}` && !event_timezone) {
+      return "Please select even time and time type";
+    } else if (!`${event_time}` || !event_timezone) {
+      return !`${event_time}`
+        ? "Please select even time"
+        : !event_timezone
+        ? "Please select time type"
+        : "";
+    } else {
+      return "";
+    }
+  }, [errMsg]);
+
+  const userSelectedAddressHandler = (_selectedAddress: string) => {
+    setUserSelectedAddress(_selectedAddress);
+    setUserGivenAddress("");
+  };
+
+  useEffect(() => {
+    const { lat, lng } = latLongDetails || {};
+    if (!!userSelectedAddress && !!lat && !!lng) {
+      getUserGivenLocationDetails({
+        long: lng,
+        lat,
+        event_location: userSelectedAddress
+      });
+    }
+  }, [isSuccess, isError, latLongDetails]);
+
+  useEffect(() => {
+    const { event_location } = userGivenFormData || {};
+    if (!!event_location && event_location != userSelectedAddress) {
+      setUserGivenAddress(event_location);
+    }
+  }, [userGivenFormData]);
+  console.log("userGivenFormData===============>", userGivenFormData);
+  console.log("addresss===============>", latLongDetails);
+
+  return (
+    <>
+      <EventDetailsWrapper className="eventDetailsWrppr">
+        {/* <Typography variant="h4" className="eventHead">
+          Add Event
+        </Typography> */}
+        <Box className="eventDetailsInnr">
+          <Box className="cmnBackBox eventListedBox">
+            <Grid container spacing={2.2}>
+              <Grid item lg={12} xs={12}>
+                <Box className="eventlistedInput" sx={{ maxWidth: 600, mx: "auto" }}>
+                  <InputFieldCommon
+                    value={userGivenFormData?.event_name || ""}
+                    placeholder="Event title"
+                    isHeading
+                    headingText="Event Title"
+                    onChange={(e) =>
+                      getUserGivenData("event_name", e.target.value)
+                    }
+                  />
+                  {errMsg?.event_name == "" && (
+                    <span className="errMsg">Please enter the event name</span>
+                  )}
+                </Box>
+              </Grid>
+   <Grid item    lg={12}xs={12}>
+                <Box className="eventlistedInput textarea small" sx={{ maxWidth: 600, mx: "auto" }}>
+                  <InputFieldCommon
+                    placeholder="Summary"
+                    multiline
+                    isHeading
+                    headingText="Summary"
+                    onChange={(e) => getUserGivenData("notes", e.target.value)}
+                  />
+                </Box>
+              </Grid>
+              <Grid item    lg={12}xs={12}>
+                <Box className="eventlistedInput" sx={{ maxWidth: 600, mx: "auto" }}>
+                  <Datepickersection
+                    laleblName="Event Date"
+                    CalendarPropsIcon={CalendarIconNew}
+                    label="Your event date"
+                    value={dayjs(userGivenFormData?.event_date)}
+                    getSelecteDate={(_date: string) =>
+                      getUserGivenData("event_date", _date)
+                    }
+                  />
+                  {errMsg?.event_date == "" && (
+                    <span className="errMsg">Please enter the event date</span>
+                  )}
+                </Box>
+              </Grid>
+
+              <Grid item    lg={12}xs={12}>
+                <Box className="Input_heading" sx={{ maxWidth: 600, mx: "auto" }}>
+                  <Typography variant="body1">Event Time</Typography>
+                </Box>
+
+                <Grid container spacing={2.2}>
+                  <Grid item lg={3} xs={12}>
+                    <Box className="eventSelectEditr"  sx={{ maxWidth: 600, mx: "auto" }}>
+                      <CustomSelect
+                        initialValue={timeList[0].label || "Select time"}
+                         sx={{ maxWidth: 600, mx: "auto" }}
+                      >
+                        {timeList.map((data, index) => (
+                          <MenuItem
+                            value={data.value}
+                            key={`timlist_${index + 1}`}
+                            onClick={() =>
+                              getUserGivenData("event_time", data.value)
+                            }
+                          >
+                            {data.label}
+                          </MenuItem>
+                        ))}
+                      </CustomSelect>
+                    </Box>
+                  </Grid>
+
+                  <Grid item lg={3} xs={12} >
+                    <Box className="eventSelectEditr" sx={{ maxWidth: 600, mx: "auto" }}>
+                      <CustomSelect
+                        initialValue={
+                          userGivenFormData?.event_timezone ||
+                          "Select time type"
+                        }
+                      >
+                        {timeType.map((data:any, index:any) => (
+                          <MenuItem
+                            value={data.value}
+                            key={`timtype_${index + 1}`}
+                            onClick={() =>
+                              getUserGivenData("event_timezone", data.value)
+                            }
+                          >
+                            {data.value}
+                          </MenuItem>
+                        ))}
+                      </CustomSelect>
+                    </Box>
+                  </Grid>
+                </Grid>
+                {!!renderEventTimeRelatedErrMsg && (
+                  <span className="errMsg">{renderEventTimeRelatedErrMsg}</span>
+                )}
+              </Grid>
+
+              <Grid item    lg={12}xs={12}>
+                <Box className="eventlistedInput" sx={{ maxWidth: 600, mx: "auto" }}>
+                  <InputFieldCommon
+                    value={userSelectedAddress || userGivenAddress}
+                    placeholder="Your event location"
+                    isHeading
+                    headingText="Event Location"
+                    adorMentIcon={<Location />}
+                    onChange={(e) => getUserGivenAddress(e.target.value)}
+                  />
+                  {!!debounceValue &&
+                    debounceValue != userGivenFormData?.event_location && (
+                      <Box className="dropdown">
+                        <List>
+                          {!isLoading
+                            ? !!addressList &&
+                              addressList?.length > 0 &&
+                              addressList?.map((_address: any) => (
+                                <ListItem
+                                  disablePadding
+                                  onClick={() =>
+                                    userSelectedAddressHandler(
+                                      _address?.description || ""
+                                    )
+                                  }
+                                >
+                                  <ListItemButton>
+                                    <ListItemIcon>
+                                      <Location />
+                                    </ListItemIcon>
+                                    <ListItemText
+                                      primary={_address?.description || ""}
+                                    />
+                                  </ListItemButton>
+                                </ListItem>
+                              ))
+                            : [1, 2, 3, 4].map((_sk) => (
+                                <ListItem disablePadding key={_sk}>
+                                  <ListItemButton>
+                                    <ListItemIcon>
+                                      <Skeleton
+                                        variant="circular"
+                                        width={20}
+                                        height={20}
+                                      />
+                                    </ListItemIcon>
+                                    <Skeleton variant="text" width={275} />
+                                  </ListItemButton>
+                                </ListItem>
+                              ))}
+                        </List>
+                      </Box>
+                    )}
+                  {errMsg?.event_location == "" && (
+                    <span className="errMsg">Please enter the location</span>
+                  )}
+                </Box>
+              </Grid>
+
+            {/* <Grid item    lg={8}xs={12}>
+                <Box className="eventlistedInput">
+                  <InputFieldCommon
+                    value={userGivenFormData?.host_name || ""}
+                    placeholder="Enter host name"
+                    isHeading
+                    headingText="Host Name"
+                    // adorMentIcon={<Location />}
+                    onChange={(e) =>
+                      getUserGivenData("host_name", e.target.value)
+                    }
+                  />
+                  {errMsg?.host_name == "" && (
+                    <span className="errMsg">Please enter the host name</span>
+                  )}
+                </Box>
+              </Grid> 
+
+               <Grid item    lg={8}xs={12}>
+                <Box className="eventlistedInput">
+                  <InputFieldCommon
+                    value={userGivenFormData?.host_phone || ""}
+                    placeholder="Enter host phone number"
+                    isHeading
+                    headingText="Phone Number"
+                    adorMentIcon={<PhoneIcon />}
+                    onChange={(e: any) =>
+                      e.target.value?.length <= 15 &&
+                      getUserGivenData("host_phone", e.target.value)
+                    }
+                    onKeyPress={handleKeyPress}
+                    onPaste={handlePhonePaste}
+                  />
+                  {errMsg?.host_phone == "" && (
+                    <span className="errMsg">
+                      Please enter the host's phone number
+                    </span>
+                  )}
+                 {!!errMsg?.host_phone && errMsg?.host_phone?.length > 15 && (
+                    <span className="errMsg">
+                      Phone number must not exceed 15 digits
+                    </span>
+                  )}
+                   {!!errMsg?.host_phone && errMsg?.host_phone?.length < 7 && (
+                    <span className="errMsg">
+                      Phone number must be at least 7 digits long
+                    </span>
+                  )}
+                </Box>
+              </Grid>  */}
+
+           
+            </Grid>
+          </Box>
+
+       
+        </Box>
+      </EventDetailsWrapper>
+
+    </>
+  );
+};
+
+export default memo(EventDetailsRightSection);

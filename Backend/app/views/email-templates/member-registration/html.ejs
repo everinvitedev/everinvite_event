@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome to  <%= project_name %></title>
+<style>
+  /* Add your custom styles here */
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f5f5;
+  }
+  .container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.1);
+  }
+  .logo {
+    text-align: center; /* Align logo to the left */
+    margin-bottom: 20px;
+  }
+  .logo img {
+    max-width: 150px;
+  }
+  .content {
+    text-align: left;
+  }
+  .regards {
+    text-align: left;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="content">
+    <h2>Welcome to  <%= project_name %> </h2>
+    <p>Dear <%= name %>,</p>
+    <p>Welcome to our leads management platform! The business owner has added you as a member, and we're excited to have you on board.</p>
+    <p>Your login details are as follows:</p>
+    <ul>
+      <li><strong>User Email:</strong> <%= email %> </li>
+      <li><strong>User Phone:</strong> <%= phone %></li>
+      <li><strong>Password:</strong> <%= password %> </li>
+    </ul>
+    <p>If you have any questions or need assistance, feel free to reach out to our support team.</p>
+    <div class="regards">
+      <p>Best regards,</p>
+      <p> <%= project_name %> </p>
+      <div class="logo">
+        <img src=<%= url%> alt="Platform Logo">
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

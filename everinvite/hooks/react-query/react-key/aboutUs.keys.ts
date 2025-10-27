@@ -1,0 +1,1 @@
+export const GET_ABOUT_US_DETAILS = "GET_ABOUT_US_DETAILS";

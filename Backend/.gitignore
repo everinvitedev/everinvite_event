@@ -1,0 +1,19 @@
+node_modules/*
+node_modules
+./node_modules
+log/*
+log
+./log
+*.zip
+*.tgz
+*.gz
+*.DS_Store
+**.DS_Store
+*._.DS_Store
+package-lock.json
+yarn.lock
+./package-lock.json
+*.sh
+
+# Sentry Config File
+.sentryclirc

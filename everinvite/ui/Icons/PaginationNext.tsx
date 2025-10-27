@@ -1,0 +1,24 @@
+import React from "react";
+
+const PaginationNext = () => {
+  return (
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M9.00016 19.9181L15.5202 13.3981C16.2902 12.6281 16.2902 11.3681 15.5202 10.5981L9.00016 4.07812"
+        stroke="#198C8C"
+        stroke-width="1.5"
+        stroke-miterlimit="10"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  );
+};
+
+export default PaginationNext;

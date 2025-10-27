@@ -1,0 +1,34 @@
+version: '3'
+
+services:
+
+  #React Nextjs Node Service
+
+  node:
+
+    image: webskittersdocker/nvmnode20:latest
+
+    container_name: everlnvite-ui-NextJS
+
+    restart: unless-stopped
+
+    working_dir: /home/wtsadmin/myapp
+
+    
+    volumes:
+
+      - ./:/home/wtsadmin/myapp
+
+    ports:
+
+      - "14190:14190"
+    command: >
+      sh -c "npm start"
+
+
+#Docker Networks
+
+networks:
+  default:
+    external:
+      name: webskitters

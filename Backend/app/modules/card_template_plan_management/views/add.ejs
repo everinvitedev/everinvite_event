@@ -1,0 +1,101 @@
+<% layout(layout_directory+'/mainLayout') -%>
+
+  <div class="app-content content ">
+    <div class="content-overlay"></div>
+    <div class="header-navbar-shadow"></div>
+    <div class="content-wrapper container-xxl p-0">
+      <div class="content-header row">
+        <div class="content-header-left col-md-9 col-12 mb-2">
+          <div class="row breadcrumbs-top">
+            <div class="col-12">
+              <h2 class="content-header-title float-start mb-0">
+                <%= page_title %>
+              </h2>
+              <div class="breadcrumb-wrapper">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="<%= generateUrl('user.dashboard') %>">Dashboard</a>
+                  </li>
+                  <li class="breadcrumb-item active">
+                    <%= page_title %>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="content-body">
+        <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-body py-2">
+                <!-- form -->
+                <form class="validate-form" id="templateplanAddform"
+                  action="<%= generateUrl('card-template-plan.insert') %>" method="POST" enctype='multipart/form-data'>
+
+                  <div class="row">
+                    <div class="col-6 mb-1">
+                      <label class="form-label" for="plan_name">Plan Name<span class="req"
+                          style="color: red;">*</span></label>
+                      <input type="text" class="form-control" name="plan_name" id="plan_name" pattern="^[a-zA-Z1-9].*"
+                        placeholder="Enter plan name" value="">
+                    </div>
+                    <div class="col-6 mb-1">
+                      <label class="form-label" for="guest_limit">Guest Limit <span class="req"
+                          style="color: red;">*</span></label>
+                      <input type="number" class="form-control" name="guest_limit" id="guest_limit"
+                        pattern="^[a-zA-Z1-9].*" placeholder="Enter guest limit" value="">
+                    </div>
+                    <div class="col-6 mb-1">
+                      <label class="form-label" for="price_per_guest">Per Guest Price<span class="req"
+                          style="color: red;">*</span></label>
+                      <input type="number" class="form-control" name="price_per_guest" id="price_per_guest"
+                        pattern="^[a-zA-Z1-9].*" placeholder="Enter price per guest" value="">
+                    </div>
+                    <div class="col-6 mb-1">
+                      <label class="form-label" for="price">Total Price<span class="req"
+                          style="color: red;">*</span></label>
+                      <input type="number" class="form-control" name="price" id="price"
+                        pattern="^[a-zA-Z1-9].*" placeholder="Enter price " value="">
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-primary mt-1 me-1">Save</button>
+                    <a type="reset" class="btn btn-outline-secondary mt-1"
+                      href="<%= generateUrl('card-template-plan.list') %>">Back</a>
+                  </div>
+              </div>
+              </form>
+              <!--/ form -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  </div>
+
+  <script>
+    function calculateTotalPrice() {
+      const guestCount = parseInt($('#guest_limit').val()) || 0;
+      const pricePerGuest = parseFloat($('#price_per_guest').val()) || 0;
+      $.ajax({
+        url: '/card-template-plan/price',
+        type: 'POST',
+        data: {
+          guest_limit: guestCount,
+          price_per_guest: pricePerGuest
+        },
+        success: function(response) {
+          $('#price').val(response.totalPrice);
+        },
+        error: function(err) {
+          console.error('Error calculating price:', err);
+        }
+      });
+    }
+  
+    $('#guest_limit, #price_per_guest').on('input', calculateTotalPrice);
+  </script>
+  

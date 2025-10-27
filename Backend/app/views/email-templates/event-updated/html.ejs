@@ -1,0 +1,55 @@
+<div
+  style="max-width:600px; margin:20px auto; background:#ffffff; border-radius:12px; overflow:hidden;
+         font-family:Arial,Helvetica,sans-serif; box-shadow:0 4px 10px rgba(0,0,0,0.1); line-height:1.6;">
+
+  <!-- Header -->
+  <div style="background:#008080; color:#ffffff; padding:16px; text-align:center; font-size:16px; font-weight:bold;">
+    Event Update: <%= event_name %>
+  </div>
+
+  <!-- Body -->
+  <div style="padding:25px; color:#333; font-size:15px;">
+    <p style="margin:0 0 12px 0;">Dear <strong><%= name %>,</strong></p>
+
+    <p style="margin:0 0 12px 0;">
+      We would like to inform you that there have been updates to the event 
+      <strong><%= event_name %></strong> that you were invited to.  
+      Please find the updated event details below:
+    </p>
+
+    <!-- Event Details -->
+    <div style="margin:15px 0; padding:12px; background:#f4f9f9; border:1px solid #e0e0e0; border-radius:8px;">
+      <p style="margin:6px 0;"><strong>Host:</strong> <%= host_name %></p>
+      <p style="margin:6px 0;"><strong>Event:</strong> <%= event_name %></p>
+      <p style="margin:6px 0;"><strong>Date:</strong> <%= event_date %></p>
+      <p style="margin:6px 0;"><strong>Time:</strong> <%= event_time %></p>
+      <p style="margin:6px 0;"><strong>Location:</strong> <%= event_location %></p>
+    </div>
+
+    <p style="margin:0 0 12px 0;">
+      We apologize for any inconvenience caused by these changes and appreciate your understanding.  
+      If you have any questions, please feel free to contact the event host directly at 
+      <strong><%= host_phone %></strong>.
+    </p>
+
+    <p style="margin:0 0 12px 0;">
+      Thank you for your attention to these updates, and we look forward to seeing you at the event!
+    </p>
+
+      <div style="margin:25px 0; text-align:left;">
+      <a href="<%= url %>"
+         style="font-size:15px; font-weight:bold; color:#ffffff; background-color:#008080;
+                padding:12px 24px; border-radius:8px; text-decoration:none; display:inline-block;">
+        View Dashboard
+      </a>
+    </div>
+    <p style="margin:0;">
+      Thank You,<br>
+      <strong><%= project_name %></strong>
+    </p>
+  </div>
+
+  <!-- Footer -->
+
+<%- include('../../partials/email-footer') %>
+</div>

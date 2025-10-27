@@ -1,0 +1,6 @@
+export const GET_CONTACT_LIST = "GET_CONTACT_LIST";
+export const GET_GROUP_LIST = "GET_GROUP_LIST";
+export const ADD_CONTACT = "ADD_CONTACT";
+export const ADD_GROUP = "ADD_GROUP";
+export const DELETE_CONTACT = "DELETE_CONTACT";
+export const GET_CONTACT_SEARCH = "GET_CONTACT_SEARCH";

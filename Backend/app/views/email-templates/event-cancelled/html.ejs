@@ -1,0 +1,54 @@
+<div
+  style="max-width:600px; margin:20px auto; background:#ffffff; border-radius:12px; overflow:hidden;
+         font-family:Arial,Helvetica,sans-serif; box-shadow:0 4px 10px rgba(0,0,0,0.1); line-height:1.6;">
+
+  <!-- Header -->
+  <div style="background:#008080; color:#ffffff; padding:16px; text-align:center; font-size:16px; font-weight:bold;">
+    Event Cancelled: <%= event_name %>
+  </div>
+
+  <!-- Body -->
+  <div style="padding:25px; color:#333; font-size:15px;">
+    <p style="margin:0 0 12px 0;">Dear <strong><%= name %></strong>,</p>
+
+    <p style="margin:0 0 12px 0;">
+      We regret to inform you that the event you were invited to, 
+      <strong><%= event_name %></strong>, has been cancelled by the host/co-host.
+    </p>
+
+    <!-- Event Details -->
+    <p style="margin:15px 0 8px 0; font-weight:bold;">Event Details:</p>
+    <ul style="margin:0 0 15px 20px; padding:0; font-size:14px;">
+      <li><strong>Host Name:</strong> <%= host_name %></li>
+      <li><strong>Event Name:</strong> <%= event_name %></li>
+      <li><strong>Scheduled Date:</strong> <%= event_date %></li>
+      <li><strong>Location:</strong> <%= event_location %></li>
+    </ul>
+
+    <p style="margin:0 0 12px 0;">
+      We sincerely apologize for any inconvenience this may cause.  
+      For any questions or assistance, please feel free to reach out to the event host directly at 
+      <strong><%= host_phone %></strong>.
+    </p>
+
+    <p style="margin:0 0 12px 0;">
+      Thank you for your understanding, and we look forward to welcoming you to future events.
+    </p>
+
+    <div style="margin:25px 0; text-align:left;">
+      <a href="<%= url %>"
+         style="font-size:15px; font-weight:bold; color:#ffffff; background-color:#008080;
+                padding:12px 24px; border-radius:8px; text-decoration:none; display:inline-block;">
+        View Dashboard
+      </a>
+    </div>
+    <p style="margin:0;">
+      Best Regards,<br>
+      <strong><%= project_name %></strong>
+    </p>
+  </div>
+
+  <!-- Footer -->
+
+<%- include('../../partials/email-footer') %>
+</div>

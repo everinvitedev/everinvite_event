@@ -1,0 +1,139 @@
+<% layout(layout_directory + '/mainLayout' ) -%>
+
+    <div class="app-content content">
+        <div class="content-overlay"></div>
+        <div class="header-navbar-shadow"></div>
+        <div class="content-wrapper container-xxl p-0">
+            <div class="content-header row">
+                <div class="content-header-left col-md-9 col-12 mb-2">
+                    <div class="row breadcrumbs-top">
+                        <div class="col-12">
+                            <h2 class="content-header-title float-start mb-0" style="font-size: 1.8rem; font-weight: bold;">
+                                <%= page_title %>
+                            </h2>
+                            <div class="breadcrumb-wrapper">
+                                <ol class="breadcrumb">
+                                    <li class="breadcrumb-item">
+                                        <a href="<%= generateUrl('user.dashboard') %>">Dashboard</a>
+                                    </li>
+                                    <li class="breadcrumb-item active">
+                                        <%= page_title %>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="content-body">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body py-3">
+                                <!-- form -->
+                                <form class="validate-form" id="role-permission-edit-frm" action="<%= generateUrl('role-permission.update') %>" method="POST" enctype='multipart/form-data'>
+                                    <div class="row mb-3">
+                                        <div class="col-md-8 d-flex align-items-center">
+                                            <label class="form-label me-2" for="role" style="font-size: 1.4rem; font-weight: bold; font-family: Arial, sans-serif;">Role :-</label>
+                                            <h4 style="font-size: 1.4rem; font-weight: bold; font-family: Arial, sans-serif; padding-top: 4px;">
+                                                <% if (response.role) { %>
+                                                    <%= roleData.find(data => data._id.toString() === response.role.toString()).roleDisplayName %>
+                                                <% } else { %>
+                                                    Select Role
+                                                <% } %>
+                                            </h4>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group row">
+                                        <div class="col-lg-12 mb-1">
+                                            <label class="form-label" for="permissionall" style="font-size: 1.2rem; font-weight: bold;">Edit Permissions :-</label>
+                                            <br>
+                                            <br>
+                                            <div class="row">
+                                                <% const permissions = response.permissionall; %>
+                                                <% const permissionList = [
+                                                    { id: "dashboard", name: "Dashboard" },
+                                                    { id: "user_management", name: "Users" },
+                                                    { id: "admin_user_management", name: "Admin Users" },
+                                                    { id: "business_partners_management", name: "B2B Partners" },
+                                                    { id: "business_requests_management", name: "B2B Requests" },
+                                                    { id: "category_management", name: "Category" },
+                                                    { id: "sub_category_management", name: "Sub Category" },
+                                                    { id: "envelope_management", name: "Envelopes" },
+                                                    { id: "color_management", name: "Colors" },
+                                                    { id: "brand_management", name: "Brands" },
+                                                    { id: "theme_management", name: "Themes" },
+                                                    { id: "show_only_management", name: "Show Only Management" },
+                                                    { id: "seal_management", name: "Seals" },
+                                                    { id: "stamp_management", name: "Stamps" },
+                                                    { id: "liner_management", name: "Envelope Liners" },
+                                                    { id: "sticker_management", name: "Stickers" },
+                                                    { id: "texture_management", name: "Textures" },
+                                                    { id: "background_management", name: "Card Backgrounds" },
+                                                    { id: "card_template_management", name: "Card Templates" },
+                                                    { id: "cms_management", name: "General CMS" },
+                                                    { id: "about_us_management", name: "About Us CMS" },
+                                                    { id: "faq_management", name: "FAQs" },
+                                                    { id: "faq_cms_management", name: "FAQ CMS" },
+                                                    { id: "home_seo_management", name: "Home SEO" },
+                                                    { id: "contact_us_management", name: "Contact Us" },
+                                                    { id: "contact_cms_management", name: "Contact Us CMS" },
+                                                    { id: "settings_management", name: "Settings" },
+                                                    { id: "user_logout", name: "Logout" }
+                                                ]; %>
+                                                
+                                                <% permissionList.forEach((perm, index) => { %>
+                                                    <% if (index % 4 === 0) { %><div class="row mb-2"> <% } %>
+                                                        <div class="col-md-3">
+                                                            <div class="form-check">
+                                                                <input type="checkbox" class="form-check-input" id="<%= perm.id %>" name="permissionall" value="<%= perm.id %>"
+                                                                    <% if (permissions.includes(perm.id)) { %>checked<% } %>>
+                                                                <label class="form-check-label" for="<%= perm.id %>"><%= perm.name %></label>
+                                                            </div>
+                                                        </div>
+                                                    <% if ((index + 1) % 4 === 0 || index === permissionList.length - 1) { %> </div> <% } %>
+                                                <% }); %>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <input type="hidden" id="id" name="id" value="<%=response._id%>">
+                                    
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary mt-1 me-1">Update</button>
+                                        <a type="reset" class="btn btn-outline-secondary mt-1" href="<%= generateUrl('role-permission.list') %>">Cancel</a>
+                                    </div>
+                                </form>
+                                <!--/ form -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+<!-- <div class="form-check">
+<input type="checkbox" class="form-check-input" id="card_template_plan_management" name="permissionall" value="card_template_plan_management" 
+<% if (permissions.includes('card_template_plan_management')) { %>checked<% } %> >
+<label class="form-check-label" for="card_template_plan_management">Template Plans</label>
+</div> -->
+
+
+
+<!-- <div class="form-check">
+<input type="checkbox" class="form-check-input" id="payment_management" name="permissionall" value="payment_management" 
+<% if (permissions.includes('payment_management')) { %>checked<% } %> >
+<label class="form-check-label" for="payment_management">Payments </label>
+</div> -->
+
+
+
+<!-- <div class="form-check">
+<input type="checkbox" class="form-check-input" id="gift_card_management" name="permissionall" value="gift_card_management" 
+<% if (permissions.includes('gift_card_management')) { %>checked<% } %> >
+<label class="form-check-label" for="gift_card_management">Gift Card Management</label>
+</div> -->

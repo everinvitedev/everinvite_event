@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Tony Stark",
+    "email": "bruce.b@hotmail.com",
+    "number": "555-606-9231"
+  },
+  {
+    "name": "Natasha Romanova",
+    "email": "nromanova@gmail.com",
+    "number": "555-111-2323"
+  },
+  {
+    "name": "Steve Rodgers",
+    "email": "steve.rodgers@yahoo.com",
+    "number": "555-111-2323"
+  },
+  {
+    "name": "Daisy Johnson",
+    "email": "daisy@shield.com",
+    "number": "555-111-2323"
+  }
+]

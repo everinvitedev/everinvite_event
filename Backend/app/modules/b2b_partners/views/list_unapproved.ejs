@@ -1,0 +1,51 @@
+<% layout(layout_directory+'/mainLayout') -%>
+    <!-- BEGIN: Content-->
+    <div class="app-content content ">
+        <div class="content-overlay"></div>
+        <div class="header-navbar-shadow"></div>
+        <div class="content-wrapper container-xxl p-0">
+            <div class="content-header row">
+            </div>
+            <div class="content-body">
+                <!-- users list start -->
+                <section class="app-user-list">
+                    <div class="row">
+
+                    </div>
+                    <!-- list and filter start -->
+                    <div class="card">
+                        <div class="card-body border-bottom">
+                            <h4 class="card-title">
+                                <%= page_title %>
+                            </h4>
+                        </div>
+                        <div class="card-datatable table-responsive pt-0">
+                            <table class="user-list-table table">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th></th>
+                                        <th>Business Name</th>
+                                        <th>Business Email</th>
+                                        <th>Business Contact Number</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+
+                    </div>
+                    <!-- list and filter end -->
+                </section>
+                <!-- users list ends -->
+
+            </div>
+        </div>
+    </div>
+    <!-- END: Content-->
+
+    <!-- BEGIN: Datatable JS-->
+    <script src="/js/datatables/app-business-partners-unapproved-list.js"></script>
+    <!-- END: Datatable JS-->
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>

@@ -1,0 +1,93 @@
+<% layout(layout_directory+'/mainLayout') -%>
+
+<div class="app-content content ">
+  <div class="content-overlay"></div>
+  <div class="header-navbar-shadow"></div>
+  <div class="content-wrapper container-xxl p-0">
+    <div class="content-header row">
+      <div class="content-header-left col-md-9 col-12 mb-2">
+        <div class="row breadcrumbs-top">
+          <div class="col-12">
+            <!-- <h2 class="content-header-title float-start mb-0"><%= page_title %></h2> -->
+            <h2>
+              <%= page_title %>
+            </h2>
+
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="content-body">
+      <div class="row">
+        <div class="col-12">
+          <div class="card">
+            <!-- <div class="card-header border-bottom">
+                            <h4 class="card-title"></h4>
+                        </div> -->
+            <div class="card-body py-2">
+              <!-- form -->
+              <form class="validate-form" method="POST" id="reply-form" enctype="multipart/form-data" action="<%= generateUrl('contact-us.reply') %>">
+
+                <div class="row">
+                  <div class="col-12 col-sm-6 mb-1">
+                    <label class="form-label" for="firstName">Full Name</label>
+                    <input type="text" class="form-control" readonly value="<%= response.fullName %>">
+                  </div>
+
+
+                  <div class="col-12 col-sm-6 mb-1">
+                    <label class="form-label" for="email">Email</label>
+                    <input type="text" class="form-control" readonly value="<%= response.email %>">
+                  </div>
+                  <div class="col-12 col-sm-6 mb-1">
+                    <label class="form-label" for="phone">Phone</label>
+                    <input type="text" class="form-control" readonly value="<%= response.phone %>">
+                  </div>
+
+
+                  <div class="col-12 col-sm-6 mb-1">
+                    <label class="form-label" for="updatedAt">Post Date</label>
+                    <input type="text" class="form-control" readonly value="<%= moment(response.updatedAt).format('MMMM Do YYYY (h:mm:ss a)') %>">
+                  </div>
+                  <div class="col-12 col-sm-12 mb-1">
+                    <label class="form-label" for="subject">Subject</label>
+                    <input type="text" class="form-control" readonly value="<%=  response.subject%>">
+                  </div>
+                  <div class="col-12 col-sm-12 mb-1">
+                    <label class="form-label" for="message">Message</label>
+                    <textarea class="form-control" readonly> <%= response.message %> </textarea>
+                  </div>
+
+                  <div class="col-12 col-sm-12 mb-1">
+                    <label class="form-label" for="message">Reply</label>
+                    <textarea <% if (response.reply !=="" ) { %> readonly <%} %> rows="5" name="reply" class="form-control" placeholder="Enter your reply message"> <%= response.reply%></textarea>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-12 col-sm-12 mb-1">
+                      <input type="hidden" name="id" value="<%= response._id %>">
+                      <% if (response.reply==="" ) { %>
+                      <button type="submit" class="btn btn-primary mt-1 me-1">Reply</button>
+                      <!-- <button type="reset" class="btn btn-outline-secondary mt-1 me-1">Discard</button> -->
+                      <%} %>
+
+
+                      <a type="reset" class="btn btn-outline-primary mt-1" href="<%= generateUrl('contact-us.list')%>">Back</a>
+                    </div>
+                  </div>
+              </form>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<style>
+  .ql-editor {
+    height: 150px;
+  }
+</style>

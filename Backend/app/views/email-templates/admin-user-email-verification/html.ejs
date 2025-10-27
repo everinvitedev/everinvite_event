@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Verification</title>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Welcome to <%= project_name %></h1>
+        </div>
+        <div class="content">
+            <p>Hello <%= name %>,</p>
+            <p>Thank you for joining <%= project_name %>. We are excited to have you on board!</p>
+            <p>To complete your signup process, please verify your account by entering the OTP (One-Time Password) sent to your email:</p>
+            <p><strong>OTP: <%= otp %></strong></p>
+            <!-- <p>If you didn't receive the OTP, please check your spam folder or click the button below to resend.</p> -->
+        </div>
+        <div class="footer">
+            <p>Thank You,</p>
+            <p><%= project_name %></p>
+        </div>
+    </div>
+</body>
+</html>

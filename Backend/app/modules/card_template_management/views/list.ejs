@@ -1,0 +1,75 @@
+<% layout(layout_directory+'/mainLayout') -%>
+<!-- BEGIN: Content-->
+<div class="app-content content ">
+    <div class="content-overlay"></div>
+    <div class="header-navbar-shadow"></div>
+    <div class="content-wrapper container-xxl p-0">
+        <div class="content-header row">
+        </div>
+        <div class="content-body">
+            <!-- users list start -->
+            <section class="app-user-list">
+                <div class="row">
+                    
+                </div>
+                <!-- list and filter start -->
+                <div class="card">
+                    <div class="card-body border-bottom">
+                        <h4 class="card-title"><%= page_title %></h4>
+                        <div class="row">
+                            <div class="col-md-4 user_status">
+                                <select id="StatusDropdown" class="form-select text-capitalize mb-md-0 mb-2xx cursor-pointer">
+                                    <option value=""> View All Status </option>
+                                    <option value="Active" <%= status && status=='Active'?'selected':'' %>> Active </option>
+                                    <option value="Inactive" <%= status && status=='Inactive'?'selected':'' %>> Inactive </option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 user_status">
+                                <select class="form-select text-capitalize mb-md-0 mb-2xx cursor-pointer" id="CategoryDropdown">
+                                    <option value="" selected disabled>Select Category</option>
+                                    <option value="">View All Category</option>
+                                        <% for(let data of categories){ %>
+                                            <option value="<%=data._id%>"><%=data.title%></option>
+                                            <% } %>
+                                </select>
+                            </div>
+                            <div class="col-md-4 user_status">
+                                <select id="TypeDropdown" class="form-select text-capitalize mb-md-0 mb-2xx cursor-pointer">
+                                    <option value=""> Select Type </option>
+                                    <option value="" %>> View All Type </option>
+                                    <option value="Greeting" <%= status && status=='Greeting'?'selected':'' %>> Greeting </option>
+                                    <option value="Invitation" <%= status && status=='Invitation'?'selected':'' %>> Invitation </option>
+                                </select>
+                            </div>
+                        </div>
+                     
+                    </div>
+                    <div class="card-datatable table-responsive pt-0">
+                        <table class="user-list-table table">
+                            <thead class="table-light">
+                                <tr>
+                                    <th></th>
+                                    <th>Image</th>
+                                    <th>Title</th>
+                                    <th>Category</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                    
+                </div>
+                <!-- list and filter end -->
+            </section>
+            <!-- users list ends -->
+
+        </div>
+    </div>
+</div>
+<!-- END: Content-->
+
+<!-- BEGIN: Datatable JS-->
+<script src="/js/datatables/app-card-template-list.js"></script>
+<!-- END: Datatable JS-->

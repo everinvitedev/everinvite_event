@@ -1,0 +1,1 @@
+export const GET_FAQ_LIST = "GET_FAQ_LIST";

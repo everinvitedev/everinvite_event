@@ -1,0 +1,528 @@
+<% layout(layout_directory+'/mainLayout') -%>
+
+  <div class="app-content content ">
+    <div class="content-overlay"></div>
+    <div class="header-navbar-shadow"></div>
+    <div class="content-wrapper container-xxl p-0">
+      <div class="content-header row">
+        <div class="content-header-left col-md-9 col-12 mb-2">
+          <div class="row breadcrumbs-top">
+            <div class="col-12">
+              <h2 class="content-header-title float-start mb-0">
+                <%= page_title %>
+              </h2>
+              <div class="breadcrumb-wrapper">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="<%= generateUrl('user.dashboard') %>">Dashboard</a>
+                  </li>
+                  <li class="breadcrumb-item active">
+                    <%= page_title %>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="content-body">
+        <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-body py-2">
+                <!-- form -->
+                <form class="validate-form" id="templateAddform" action="<%= generateUrl('card-template.insert') %>"
+                  method="POST" enctype='multipart/form-data'>
+
+                    <div class="row">
+                      <div class="col-6 mb-1">
+                        <label class="form-label" for="title">Title<span class="req" style="color: red;">*</span></label>
+                        <input type="text" class="form-control" name="title" id="title" pattern="^[a-zA-Z1-9].*" placeholder="Enter Title" value="">
+                      </div>
+                      <div class="col-6 mb-1">
+                        <label class="form-label" for="category_id">Category<span class="req" style="color: red;">*</span></label>
+                        <select class="form-control category-dropdown" name="category_id" id="category_id">
+                          <option value="" selected disabled>Select a category</option>
+                          <% if (allCategory && allCategory.length > 0) { %>
+                            <% allCategory.forEach((data) => { %>
+                              <option value="<%= data._id %>/<%= data.slug %>">
+                                <%= data.title %>
+                              </option>
+                            <% }) %>
+                          <% } else { %>
+                            <option value="" disabled>No categories available</option>
+                          <% } %>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-6 mb-1">
+                        <label class="form-label" for="subcategory_id">Sub Category<span class="req" style="color: red;">*</span></label>
+                        <select class="form-control sub-category-dropdown" name="subcategory_id" id="subcategory_id">
+                          <option value="" selected disabled>Select a sub category</option>
+                          
+                        </select>
+                      </div>
+                      <div class="col-6 mb-1">
+                        <label class="form-label" for="type">Card Type<span class="req" style="color: red;">*</span></label>
+                        <select class="form-control card-type-dropdown" name="type" id="type">
+                          <option value="" selected disabled>Select a card type</option>
+                          <option value="Invitation">Invitation</option>
+                          <option value="Greeting">Greeting</option>
+                        </select>
+                      </div>
+                    </div>
+                    
+                    <div class="row">
+                      <div class="col-6 mb-1">
+                        <label class="form-label" for="envelope_id">Envelope<span class="req" style="color: red;">*</span></label>
+                        <select class="form-control envelope-dropdown" name="envelope_id" id="envelope_id">
+                          <option value="" selected disabled>Select an envelope</option>
+                          <% if (allEnvelopes && allEnvelopes.length > 0) { %>
+                            <% allEnvelopes.forEach((data) => { %>
+                              <% let colorName = colorMap[data.envelope_color] || data.envelope_color; %>
+                              <option value="<%= data._id %>" data-color="<%= data.envelope_color %>">
+                                <%= colorName %>
+                              </option>
+                            <% }) %>
+                          <% } else { %>
+                            <option value="" disabled>No envelopes available</option>
+                          <% } %>
+                        </select>
+                      </div>
+                      <div class="col-6 mb-1">
+                        <label class="form-label" for="background_color">Background</label>
+                        <select class="form-control background-dropdown" name="background_color" id="background_color">
+                          <option value="" selected disabled>Select a background color</option>
+                          <% if (allBackgrounds && allBackgrounds.length > 0) { %>
+                            <% allBackgrounds.forEach((data) => { %>
+                              <option value="<%= data.color_code %>"><%= data.title %> | <%= data.color_code %> | <%= data.variant %></option>
+                              <% }) %>
+                          <% } else { %>
+                            <option value="" disabled>No backgrounds available</option>
+                            <% } %>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-6 mb-1">
+                        <label class="form-label" for="texture_id">Texture</label>
+                        <div class="custom-dropdown" id="textureDropdown">
+                          <div class="dropdown-selected" onclick="toggleDropdown()">
+                            <span>Select a texture</span>
+                          </div>
+                          <div class="dropdown-list" id="dropdownList">
+                            <% if (allTextures && allTextures.length > 0) { %>
+                              <% allTextures.forEach((data) => { %>
+                                <div onclick="selectTexture('<%= data._id %>', '/uploads/texture/<%= data.texture_image %>')">
+                                  <img src="/uploads/texture/<%= data.texture_image %>" alt="Texture">
+                                </div>
+                              <% }) %>
+                            <% } else { %>
+                              <div>No textures available</div>
+                            <% } %>
+                          </div>
+                        </div>
+                        <input type="hidden" name="texture_id" id="selectedTextureId">
+                      </div>
+                    </div>
+                    
+                    <!-- Upload Type Dropdown -->
+                    <div class="row">
+                      <div class="col-6 mb-1">
+                        <label class="form-label" for="upload_type">Upload Type<span class="req" style="color: red;">*</span></label>
+                        <select class="form-control upload-type-dropdown" name="upload_type" id="upload_type">
+                          <option value="" selected disabled>Select Upload Type</option>
+                          <option value="image">Image</option>
+                          <option value="video">Video</option>
+                        </select>
+                      </div>
+                      <div class="col-6 mb-1">
+                        <label class="form-label" for="variant">Card Version<span class="req" style="color: red;">*</span></label>
+                        <select class="form-control variant-dropdown" name="variant" id="variant">
+                          <option value="" selected disabled>Select a card version</option>
+                          <option value="Free">Free</option>
+                          <option value="Premium">Premium</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-4 mb-1">
+                          <label class="form-label" for="brand_id">Brand<span class="req" style="color: red;">*</span></label>
+                          <select class="form-control brand-dropdown" name="brand_id" id="brand_id">
+                            <option value="" selected disabled>Select a brand</option>
+                            <% if (allBrands && allBrands.length > 0) { %>
+                              <% allBrands.forEach((data) => { %>
+                                <option value="<%= data._id %>">
+                                  <%= data.title %>
+                                </option>
+                              <% }) %>
+                            <% } else { %>
+                              <option value="" disabled>No brands available</option>
+                            <% } %>
+                          </select>
+                      </div>
+                      <div class="col-4 mb-1">
+                          <label class="form-label" for="theme_id">Theme<span class="req" style="color: red;">*</span></label>
+                          <select class="form-control theme-dropdown" name="theme_id" id="theme_id">
+                            <option value="" selected disabled>Select a theme</option>
+                            <% if (allThemes && allThemes.length > 0) { %>
+                              <% allThemes.forEach((data) => { %>
+                                <option value="<%= data._id %>">
+                                  <%= data.title %>
+                                </option>
+                              <% }) %>
+                            <% } else { %>
+                              <option value="" disabled>No themes available</option>
+                            <% } %>
+                          </select>
+                      </div>
+                      <div class="col-4 mb-1">
+                          <label class="form-label" for="show_only_id">Show Only<span class="req" style="color: red;">*</span></label>
+                          <select class="form-control show-only-dropdown" name="show_only_id" id="show_only_id">
+                            <option value="" selected disabled>Select a show only</option>
+                            <% if (allShowOnlies && allShowOnlies.length > 0) { %>
+                              <% allShowOnlies.forEach((data) => { %>
+                                <option value="<%= data._id %>">
+                                  <%= data.title %>
+                                </option>
+                              <% }) %>
+                            <% } else { %>
+                              <option value="" disabled>No show only available</option>
+                            <% } %>
+                          </select>
+                      </div>
+                    </div>
+
+                    
+                    <div class="row">
+                      <div class="col-12 mb-1" id="image-upload-section" style="display: none;">
+                        <!-- upload and reset button -->
+                        <a href="/uploads/noImage.png" class="me-25">
+                          <img src="/uploads/noImage.png" id="account-upload-img" class="uploadedAvatar rounded me-50" alt="profile image" style="max-width: 100px; max-height: 100px;" />
+                        </a>
+                        <label for="account-upload" class="btn btn-sm btn-primary mb-75 me-75 form-label">Upload Image</label>
+                        <input type="file" name="image" id="account-upload" hidden accept="image/*" />
+                        <button type="button" id="account-reset" class="btn btn-sm btn-outline-secondary mb-75 d-none">Reset</button>
+                        <p class="mb-0">Upload image file only.</p>
+                        <!--/ upload and reset button -->
+                      </div>
+                    </div>
+                    
+                    <div class="row">
+                      <div class="col-12 mb-1" id="video-upload-section" style="display: none;">
+                        <!-- upload and reset button -->
+                        <video id="account-upload-img2" class="uploadedAvatar2 rounded me-50" controls style="max-width: 200px; max-height: 200px;">
+                            <source src="/uploads/noImage.png" type="video/mp4">
+                        </video>
+                        <label for="account-upload2" class="btn btn-sm btn-primary mb-75 me-75 form-label">Upload Video</label>
+                        <input type="file" name="video" id="account-upload2" hidden accept="video/*" />
+                        <button type="button" id="account-reset2" class="btn btn-sm btn-outline-secondary mb-75 d-none">Reset</button>
+                        <p class="mb-0">Upload video file only.</p>
+                        <!--/ upload and reset button -->
+                      </div>
+                    </div>
+
+                    <br>
+                    <div class="row">
+                      <div class="col-6 mb-1" style="display: flex; align-items: center;">
+                        <label class="form-label" for="isfeature" style="margin-right: 10px; font-weight: bold;">Make it a Feature One</label>
+                        <input type="checkbox" name="isfeature" id="isfeature" style="width: 20px; height: 20px; cursor: pointer;">
+                      </div>
+                    </div>
+
+                    <br>
+                    <div class="row">
+                      <div class="col-12 mb-1">
+                        <label class="form-label" for="description">Description<span class="req" style="color: red;">*</span></label>
+                        <textarea class="form-control ckeditor" name="description" id="description" rows="10"></textarea>
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-4 mb-1">
+                        <label class="form-label" for="thumbnail_upload_type">Thumbnail Type<span class="req" style="color: red;">*</span></label>
+                        <select class="form-control upload-type-dropdown" name="thumbnail_upload_type" id="thumbnail_upload_type">
+                          <option value="" selected disabled>Select Thumbnail Type</option>
+                          <option value="image">Image</option>
+                          <option value="video">Video</option>
+                        </select>
+                      </div>
+                    </div>
+                    <br>
+                    
+            
+                    <div class="row" id="image-thumbnail-section" style="display:none;">
+                      <div class="col-12 mb-1">
+                        <a href="/uploads/noImage.png" class="me-25">
+                          <img src="/uploads/noImage.png" id="account-upload-img3" class="uploadedAvatar3 rounded me-50" alt="image" style="max-width: 150px; max-height: 150px;" />
+                        </a>
+                        <label for="account-upload3" class="btn btn-sm btn-primary mb-75 me-75 form-label">Upload Thumbnail Image</label>
+                        <input type="file" name="thumbnail_image" id="account-upload3" hidden accept="image/*" />
+                        <button type="button" id="account-reset3" class="btn btn-sm btn-outline-secondary mb-75 d-none">Reset</button>
+                        <br>
+                        <p class="mb-0">Upload image file only.</p>
+                      </div>
+                    </div>
+                    
+                  
+                    <div class="row" id="video-thumbnail-section" style="display:none;">
+                      <div class="col-12 mb-1">
+                        <video id="account-upload-img-4" class="uploadedAvatar2 rounded me-50" controls style="max-width: 200px; max-height: 200px;">
+                          <source src="/uploads/noImage.png" type="video/mp4">
+                        </video>
+                        <label for="account-upload-4" class="btn btn-sm btn-primary mb-75 me-75 form-label">Upload Thumbnail Video</label>
+                        <input type="file" name="thumbnail_video" id="account-upload-4" hidden accept="video/*" />
+                        <button type="button" id="account-reset-4" class="btn btn-sm btn-outline-secondary mb-75 d-none">Reset</button>
+                        <br>
+                        <p class="mb-0">Upload video file only.</p>
+                      </div>
+                    </div>
+                    
+                  
+
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-primary mt-1 me-1">Save</button>
+                    <a type="reset" class="btn btn-outline-secondary mt-1"
+                      href="<%= generateUrl('card-template.list') %>">Back</a>
+                  </div>
+              </div>
+              </form>
+              <!--/ form -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  </div>
+  <script>
+    ClassicEditor
+      .create(document.querySelector('#description'))
+      .catch(error => {
+        console.error(error);
+      });
+
+    document.getElementById('upload_type').addEventListener('change', function () {
+      const uploadType = this.value;
+      const imageSection = document.getElementById('image-upload-section');
+      const videoSection = document.getElementById('video-upload-section');
+
+      if (uploadType === 'image') {
+        imageSection.style.display = 'block';
+        videoSection.style.display = 'none';
+      } else if (uploadType === 'video') {
+        imageSection.style.display = 'none';
+        videoSection.style.display = 'block';
+      } else {
+        imageSection.style.display = 'none';
+        videoSection.style.display = 'none';
+      }
+    });
+
+    document.getElementById('thumbnail_upload_type').addEventListener('change', function () {
+      const type = this.value;
+      const imageThumb = document.getElementById('image-thumbnail-section');
+      const videoThumb = document.getElementById('video-thumbnail-section');
+
+      if (type === 'image') {
+        imageThumb.style.display = 'block';
+        videoThumb.style.display = 'none';
+      } else if (type === 'video') {
+        imageThumb.style.display = 'none';
+        videoThumb.style.display = 'block';
+      } else {
+        imageThumb.style.display = 'none';
+        videoThumb.style.display = 'none';
+      }
+    });
+
+    // Thumbnail Video Preview
+    document.getElementById('account-upload-4').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (file && file.type.startsWith('video/')) {
+        const videoPreview = document.getElementById('account-upload-img-4');
+        videoPreview.src = URL.createObjectURL(file);
+        videoPreview.load();
+      }
+    });
+  </script>
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script>
+  $(document).ready(function() {
+
+    $('.category-dropdown').select2();
+    $('.sub-category-dropdown').select2();
+    $('.card-type-dropdown').select2();
+    $('.envelope-dropdown').select2();
+    $('.background-dropdown').select2();
+    $('.upload-type-dropdown').select2();
+    $('.variant-dropdown').select2();
+    $('.brand-dropdown').select2();
+    $('.theme-dropdown').select2();
+    $('.show-only-dropdown').select2();
+
+
+    $('#category_id').change(function() {
+      var selectedCategory = $(this).val();
+      var slug = selectedCategory.split('/').pop(); 
+
+      if (slug === "upload-your-own") {
+        $('#upload_type').closest('.col-6').hide();  
+        $('#image-upload-section').hide();           
+        $('#video-upload-section').hide();           
+      } else {
+        $('#upload_type').closest('.col-6').show();  
+        $('#image-upload-section').show();           
+        $('#video-upload-section').show();           
+      }
+      
+      // Check the upload type when category is not 'upload-your-own'
+      checkUploadType();
+    });
+
+  
+    $('#upload_type').change(function() {
+      checkUploadType();
+    });
+
+    function checkUploadType() {
+      var selectedUploadType = $('#upload_type').val();
+      
+      if (selectedUploadType === 'image') {
+        $('#image-upload-section').show();
+        $('#video-upload-section').hide();
+      } else if (selectedUploadType === 'video') {
+        $('#video-upload-section').show();
+        $('#image-upload-section').hide();
+      } else {
+        $('#image-upload-section').hide();
+        $('#video-upload-section').hide();
+      }
+    }
+
+
+    $('#thumbnail_upload_type').change(function() {
+      var selectedThumbnailType = $(this).val();
+
+      if (selectedThumbnailType === 'image') {
+        $('#image-thumbnail-section').show();   
+        $('#video-thumbnail-section').hide();  
+      } else if (selectedThumbnailType === 'video') {
+        $('#video-thumbnail-section').show();   
+        $('#image-thumbnail-section').hide();   
+      } else {
+        $('#image-thumbnail-section').hide();
+        $('#video-thumbnail-section').hide();
+      }
+    });
+
+  });
+</script>
+
+
+<!-- Custom dropdown created For Texture Dropdown part -->
+<script>
+  function toggleDropdown() {
+    document.getElementById("dropdownList").style.display =
+      document.getElementById("dropdownList").style.display === "block" ? "none" : "block";
+  }
+
+  function selectTexture(id, imageUrl) {
+    document.getElementById("selectedTextureId").value = id;
+    document.querySelector(".dropdown-selected").innerHTML =
+      `<img src="${imageUrl}" alt="Texture">`;
+    document.getElementById("dropdownList").style.display = "none";
+  }
+
+  document.addEventListener("click", function (event) {
+    const dropdown = document.getElementById("textureDropdown");
+    if (!dropdown.contains(event.target)) {
+      document.getElementById("dropdownList").style.display = "none";
+    }
+  });
+</script>
+
+
+<style>
+  .custom-dropdown {
+    position: relative;
+    width: 100%;
+  }
+
+  .dropdown-selected {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    border-radius: 5px;
+    background: #fff;
+  }
+
+  .dropdown-selected img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-right: 10px;
+  }
+
+  .dropdown-list {
+    position: absolute;
+    width: 100%;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    max-height: 200px;
+    overflow-y: auto;
+    display: none;
+    z-index: 1000;
+  }
+
+  .dropdown-list div {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    cursor: pointer;
+  }
+
+  .dropdown-list div:hover {
+    background: #f0f0f0;
+  }
+
+  .dropdown-list img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-right: 10px;
+  }
+</style>
+
+
+<script>
+  $(document).ready(function() {
+    $('#envelope_id').select2({
+      templateResult: formatColorOption,
+      templateSelection: formatColorOption
+    });
+
+    function formatColorOption(state) {
+      if (!state.id) return state.text;
+
+      const color = $(state.element).data('color');
+      const colorBox = `<span style="display:inline-block;width:15px;height:15px;background-color:${color};border:1px solid #ccc;margin-right:6px;vertical-align:middle;"></span>`;
+      return $('<span>' + colorBox + state.text + '</span>');
+    }
+  });
+</script>

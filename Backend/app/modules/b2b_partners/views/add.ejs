@@ -1,0 +1,71 @@
+<% layout(layout_directory+'/mainLayout') -%>
+
+<div class="app-content content ">
+  <div class="content-overlay"></div>
+  <div class="header-navbar-shadow"></div>
+  <div class="content-wrapper container-xxl p-0">
+    <div class="content-header row">
+      <div class="content-header-left col-md-9 col-12 mb-2">
+        <div class="row breadcrumbs-top">
+          <div class="col-12">
+            <h2 class="content-header-title float-start mb-0">
+              <%= page_title %>
+            </h2>
+            <div class="breadcrumb-wrapper">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="<%= generateUrl('user.dashboard') %>">Dashboard</a>
+                </li>
+                <li class="breadcrumb-item active">
+                  <%= page_title %>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="content-body">
+      <div class="row">
+        <div class="col-12">
+          <div class="card">
+            <!-- <div class="card-header border-bottom">
+                            <h4 class="card-title"></h4>
+                        </div> -->
+            <div class="card-body py-2">
+              <!-- form -->
+              <form class="validate-form" id="businessAddform" action="<%= generateUrl('business-partners.insert') %>" method="POST" enctype='multipart/form-data'>
+
+                <div class="row">
+                  <div class="col-8 mb-1">
+                    <label class="form-label" for="name">Company Name<span class="req" style="color: red;">*</span></label>
+                    <input type="text" class="form-control" name="name" id="name" pattern="^[a-zA-Z1-9].*" placeholder="Enter Business Partners Name">
+                  </div>
+                  <div class="col-6 mb-1">
+                    <label class="form-label" for="email">Email<span class="req" style="color: red;">*</span></label>
+                    <input type="text" class="form-control" name="email" id="email" pattern="^[a-zA-Z1-9].*" placeholder="Enter Business Partners Email">
+                  </div>
+                  <div class="col-6 mb-1">
+                    <label class="form-label" for="phone">Contact No<span class="req" style="color: red;">*</span></label>
+                    <input type="text" class="form-control" name="phone" id="phone" pattern="^[a-zA-Z1-9].*" placeholder="Enter Title">
+                  </div>
+                  <div class="col-8 mb-1">
+                    <label class="form-label" for="address">Address<span class="req" style="color: red;">*</span></label>
+                    <textarea class="form-control" name="address" id="address" pattern="^[a-zA-Z1-9].*" placeholder="Enter Business Partners Address"></textarea>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <button type="submit" class="btn btn-primary mt-1 me-1">Save</button>
+                  <a type="reset" class="btn btn-outline-secondary mt-1" href="<%= generateUrl('business-partners.list') %>">Back</a>
+                </div>
+            </div>
+            </form>
+            <!--/ form -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>

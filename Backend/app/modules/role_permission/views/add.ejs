@@ -1,0 +1,215 @@
+<% layout(layout_directory+'/mainLayout') -%>
+
+    <div class="app-content content ">
+        <div class="content-overlay"></div>
+        <div class="header-navbar-shadow"></div>
+        <div class="content-wrapper container-xxl p-0">
+            <div class="content-header row">
+                <div class="content-header-left col-md-9 col-12 mb-2">
+                    <div class="row breadcrumbs-top">
+                        <div class="col-12">
+                            <h2 class="content-header-title float-start mb-0">
+                                <%= page_title %>
+                            </h2>
+                            <div class="breadcrumb-wrapper">
+                                <ol class="breadcrumb">
+                                    <li class="breadcrumb-item"><a
+                                            href="<%= generateUrl('user.dashboard') %>">Dashboard</a>
+                                    </li>
+                                    <li class="breadcrumb-item active">
+                                        <%= page_title %>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="content-body">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <!-- <div class="card-header border-bottom">
+                            <h4 class="card-title"></h4>
+                        </div> -->
+                            <div class="card-body py-2">
+                                <!-- form -->
+                                <form class="validate-form" id="categoryAddform" action="<%= generateUrl('category.insert') %>" method="POST" enctype='multipart/form-data'>
+
+                                    <div class="row">
+                                        <div class="col-8 mb-1">
+                                            <label class="form-label" for="role">Role<span class="req"
+                                                    style="color: red;">*</span></label>
+                                                    <select class="form-control" name="role" id="role" >
+                                                        <option value="" selected>Select Role</option>
+                                                        <% roleData.forEach((data) => { %>
+                                                            <option value="<%= data._id %>" <%= response.role.toString() === data._id.toString() ? 'selected' : '' %>>
+                                                                <%= data.roleDisplayName %>
+                                                            </option>
+                                                        <% }) %>
+                                                    </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row">
+                                        <div class="col-lg-8 mb-1">
+                                            <label class="form-label" for="permissionall">Edit Permission</label>
+                                            
+                                            <div class="controls">
+                                    
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="dashboard" name="permissionall" value="dashboard" >
+                        
+                                                    <label class="form-check-label" for="dashboard">Dashboard</label>
+                                                </div>
+                                    
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="user_management" name="permissionall" value="user_management" >
+                                                    <label class="form-check-label" for="user_management">User Management</label>
+                                                </div>
+                                    
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="admin_user_management" name="permissionall" value="admin_user_management">
+                                                    <label class="form-check-label" for="admin_user_management">Admin User Management</label>
+                                                </div>
+                                    
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="business_partners_management" name="permissionall" value="business_partners_management">
+                                                    <label class="form-check-label" for="business_partners_management">Business Partners Management</label>
+                                                </div>
+                                    
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="category_management" name="permissionall" value="category_management">
+                                                    <label class="form-check-label" for="category_management">Category Management</label>
+                                                </div>
+                                    
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="sub_category_management" name="permissionall" value="sub_category_management">
+                                                    <label class="form-check-label" for="sub_category_management">Sub Category Management</label>
+                                                </div>
+
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="color_management" name="permissionall" value="color_management">
+                                                    <label class="form-check-label" for="color_management">Color Management</label>
+                                                </div>
+
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="brand_management" name="permissionall" value="brand_management">
+                                                    <label class="form-check-label" for="brand_management">Brand Management</label>
+                                                </div>
+
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="theme_management" name="permissionall" value="theme_management">
+                                                    <label class="form-check-label" for="theme_management">Theme Management</label>
+                                                </div>
+
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="show_only_management" name="permissionall" value="show_only_management">
+                                                    <label class="form-check-label" for="show_only_management">Show Only Management</label>
+                                                </div>
+                                    
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="card_template_plan_management" name="permissionall" value="card_template_plan_management" >
+                                                    <label class="form-check-label" for="card_template_plan_management">Card Template Plan Management</label>
+                                                </div>
+                                    
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="card_template_management" name="permissionall" value="card_template_management">
+                                                    <label class="form-check-label" for="card_template_management">Card Template Management</label>
+                                                </div>
+                                    
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="cms_management" name="permissionall" value="cms_management" >
+                                                    <label class="form-check-label" for="cms_management">CMS Management</label>
+                                                </div>
+                                    
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="about_us_management" name="permissionall" value="about_us_management">
+                                                    <label class="form-check-label" for="about_us_management">About Us Management</label>
+                                                </div>
+                                    
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="faq_management" name="permissionall" value="faq_management">
+                                                    <label class="form-check-label" for="faq_management">FAQ Management</label>
+                                                </div>
+                                    
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="faq_cms_management" name="permissionall" value="faq_cms_management" >
+                                                    <label class="form-check-label" for="faq_cms_management">FAQ CMS Management</label>
+                                                </div>
+                                    
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="payment_management" name="permissionall" value="payment_management" >
+                                                    <label class="form-check-label" for="payment_management">Payment Management</label>
+                                                </div>
+                                    
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="contact_us_management" name="permissionall" value="contact_us_management" >
+                                                    <label class="form-check-label" for="contact_us_management">Contact Us Management</label>
+                                                </div>
+                                    
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="settings_management" name="permissionall" value="settings_management" >
+                                                    <label class="form-check-label" for="settings_management">Settings Management</label>
+                                                </div>
+
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="seal_management" name="permissionall" value="seal_management" >
+                                                    <label class="form-check-label" for="seal_management">Seal Management</label>
+                                                </div>
+
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="stamp_management" name="permissionall" value="stamp_management" >
+                                                    <label class="form-check-label" for="stamp_management">Stamp Management</label>
+                                                </div>
+
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="liner_management" name="permissionall" value="liner_management" >
+                                                    <label class="form-check-label" for="liner_management">Envelope Liner Management</label>
+                                                </div>
+
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="sticker_management" name="permissionall" value="sticker_management" >
+                                                    <label class="form-check-label" for="sticker_management">Sticker Management</label>
+                                                </div>
+
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="texture_management" name="permissionall" value="texture_management" >
+                                                    <label class="form-check-label" for="texture_management">Texture Management</label>
+                                                </div>
+
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="background_management" name="permissionall" value="background_management" >
+                                                    <label class="form-check-label" for="background_management">Card Background Management</label>
+                                                </div>
+
+                                                <!-- <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="gift_card_management" name="permissionall" value="gift_card_management" >
+                                                    <label class="form-check-label" for="gift_card_management">Gift Card Management</label>
+                                                </div> -->
+
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="envelope_management" name="permissionall" value="envelope_management" >
+                                                    <label class="form-check-label" for="envelope_management">Envelope Management</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+
+
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary mt-1 me-1">Save</button>
+                                        <a type="reset" class="btn btn-outline-secondary mt-1" href="<%= generateUrl('category.list') %>">Back</a>
+                                    </div>
+                            </div>
+                            </form>
+                            <!--/ form -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    </div>

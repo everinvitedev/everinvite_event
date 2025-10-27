@@ -1,0 +1,24 @@
+<div class="">
+    <div class="">Hi <%= name %>,</div>
+    <div class="">
+        <p>We received a request to reset your password for your account. Use the One-Time Password (OTP) below to
+            proceed with resetting your password.</p>
+    </div>
+    <div class=""><strong>Here's your verification code:</strong> <span style="color: crimson">
+            <%= reset_pass_otp %>
+        </span></div>
+    <div class="">
+        <p>Please enter this OTP to set a new password. For security reasons, this OTP will expire in 3 minutes.</p>
+    </div>
+    <div class="">
+        <p>If you did not request a password reset, please ignore this email or contact our support team immediately.
+        </p>
+    </div>
+
+    <div class="">
+        <p>Thank You,</p>
+    </div>
+    <div class="">
+        <%= project_name %>
+    </div>
+</div>

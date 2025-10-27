@@ -1,0 +1,4 @@
+export const CREATE_CHAT_ROOM = "CREATE_CHAT_ROOM";
+export const GET_CHAT_LIST = "GET_CHAT_LIST";
+export const CREATE_CHAT_POLL = "CREATE_CHAT_POLL";
+export const SEND_IMAGES = "SEND_IMAGES";

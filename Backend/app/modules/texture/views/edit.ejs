@@ -1,0 +1,89 @@
+<% layout(layout_directory+'/mainLayout') -%>
+
+    <div class="app-content content ">
+        <div class="content-overlay"></div>
+        <div class="header-navbar-shadow"></div>
+        <div class="content-wrapper container-xxl p-0">
+            <div class="content-header row">
+                <div class="content-header-left col-md-9 col-12 mb-2">
+                    <div class="row breadcrumbs-top">
+                        <div class="col-12">
+                            <h2 class="content-header-title float-start mb-0">
+                                <%= page_title %>
+                            </h2>
+                            <div class="breadcrumb-wrapper">
+                                <ol class="breadcrumb">
+                                    <li class="breadcrumb-item"><a
+                                            href="<%= generateUrl('user.dashboard') %>">Dashboard</a>
+                                    </li>
+                                    <li class="breadcrumb-item active">
+                                        <%= page_title %>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="content-body">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <!-- <div class="card-header border-bottom">
+                            <h4 class="card-title"></h4>
+                        </div> -->
+                            <div class="card-body py-2">
+                                <form class="validate-form" id="textureEditform" action="<%= generateUrl('texture.update') %>" method="POST" enctype='multipart/form-data'>
+
+                                    <div class="row">
+                                        <div class="col-4 mb-1">
+                                            <label class="form-label" for="variant">Variant<span class="req" style="color: red;">*</span></label>
+                                            <select id="variant" name="variant" class="form-control variant-type-dropdown">
+                                                <option value="" selected disabled>Select Variant</option>
+                                                <option value="Free" <%= response.variant && response.variant === 'Free'?'selected':'' %>> Free </option>
+                                                <option value="Premium" <%= response.variant && response.variant === 'Premium'?'selected':'' %>> Premium </option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <br>
+                                    <br>
+                                    <div class="row">
+                                        <div class="col-12 col-md-6">
+                                            <!-- upload and reset button -->
+                                            <% if (response.texture_image) {%>
+                                            <a href="/uploads/texture/<%= response.texture_image %>" class="me-25">
+                                                <img src="/uploads/texture/<%= response.texture_image %>" id="account-upload-img" class="uploadedAvatar rounded me-50" alt="profile image" style="max-width: 200px; max-height: 150px;" />
+                                            </a>
+                                            <%} else {%>
+                                            <a href="/uploads/noImage.png" class="me-25">
+                                                <img src="/uploads/noImage.png" id="account-upload-img" class="uploadedAvatar rounded me-50" alt="profile image" style="max-width: 100px; max-height: 100px;" />
+                                            </a>
+                                            <%}%>
+                                            <label for="account-upload" class="btn btn-sm btn-primary mb-75 me-75 form-label">Upload Image</label>
+                                            <input type="file" name="texture_image" id="account-upload" hidden accept="image/*" />
+                                            <button type="button" id="account-reset" class="btn btn-sm btn-outline-secondary mb-75 d-none">Reset</button>
+                                            <br>
+                                            <p class="mb-0">Upload image file only.</p>
+                                            <!--/ upload and reset button -->
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <input type="hidden" id="id" name="id" value="<%=response._id%>">
+                                        
+                                        <button type="submit" class="btn btn-primary mt-1 me-1">Update</button>
+                                        <a type="reset" class="btn btn-outline-secondary mt-1" href="<%= generateUrl('texture.list') %>">Cancel</a>
+                                    </div>
+                            </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    </div>
+
+    
+    
